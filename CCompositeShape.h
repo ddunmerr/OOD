@@ -34,6 +34,8 @@ public:
 	std::unique_ptr<IMemento> CreateMemento() const override;
 	void RestoreFromMemento(const IMemento& memento) override;
 
+	void Accept(IShapeVisitor& visitor) override;
+
 private:
 	std::vector<std::unique_ptr<IShape>> m_children;
 	uint32_t m_outlineColor;

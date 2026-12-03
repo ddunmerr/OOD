@@ -36,6 +36,8 @@ public:
 	std::unique_ptr<IMemento> CreateMemento() const override;
 	void RestoreFromMemento(const IMemento& memento) override;
 
+	void Accept(IShapeVisitor& visitor) override;
+
 private:
 	CPoint m_center;
 	double m_radius;

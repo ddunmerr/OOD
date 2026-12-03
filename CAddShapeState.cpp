@@ -1,9 +1,11 @@
 #include "CAddShapeState.h"
+#include "CCommandHistory.h"
 #include "CSelectionController.h"
 
-CAddShapeState::CAddShapeState(std::string name, Creator creator)
+CAddShapeState::CAddShapeState(std::string name, Creator creator, CCommandHistory& history)
 	: m_name(std::move(name))
 	, m_creator(std::move(creator))
+	, m_history(history)
 {
 }
 
@@ -17,8 +19,9 @@ bool CAddShapeState::HandleEvent(const sf::Event& event, CSelectionController& s
 			auto shape = m_creator(pos);
 			if (shape)
 			{
-				CAddShapeCommand cmd(selection.GetShapes(), std::move(shape));
-				cmd.Execute();
+				auto cmd = std::make_unique<CAddShapeCommand>(
+					selection.GetShapes(), std::move(shape));
+				m_history.ExecuteCommand(std::move(cmd));
 				return true;
 			}
 		}

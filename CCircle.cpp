@@ -69,7 +69,9 @@ void CCircle::RestoreFromMemento(const IMemento& memento)
 {
 	const auto* shapeMemento = dynamic_cast<const CShapeMemento*>(&memento);
 	if (!shapeMemento)
+	{
 		return;
+	}
 
 	double dx = shapeMemento->GetX() - m_center.GetX();
 	double dy = shapeMemento->GetY() - m_center.GetY();
@@ -78,4 +80,9 @@ void CCircle::RestoreFromMemento(const IMemento& memento)
 	m_outlineColor = shapeMemento->GetOutlineColor();
 	m_fillColor = shapeMemento->GetFillColor();
 	m_outlineThickness = shapeMemento->GetOutlineThickness();
+}
+
+void CCircle::Accept(IShapeVisitor& visitor)
+{
+	visitor.Visit(*this);
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "CCanvasAdapter.h"
+#include "CCommandHistory.h"
 #include "CSelectionController.h"
 #include "CShapeController.h"
 #include "CShapeDrawer.h"
@@ -13,7 +14,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-
 class CApplicationSingletone
 {
 public:
@@ -34,4 +34,5 @@ private:
 	std::unique_ptr<CSelectionController> m_selectionController;
 	std::unique_ptr<CToolbar> m_toolbar;
 	std::unique_ptr<CCanvasAdapter> m_canvas;
+	std::unique_ptr<CCommandHistory> m_history;
 };

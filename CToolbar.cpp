@@ -1,6 +1,7 @@
 #include "CToolbar.h"
 #include "CAddShapeState.h"
 #include "CCircle.h"
+#include "CCommandHistory.h"
 #include "CDragState.h"
 #include "CFillState.h"
 #include "CRectangle.h"
@@ -10,13 +11,15 @@
 
 CToolbar::CToolbar(CShapeController& controller,
 	CSelectionController& selection,
-	CCanvasAdapter& canvas)
+	CCanvasAdapter& canvas,
+	CCommandHistory& history)
 	: m_controller(controller)
 	, m_selection(selection)
 	, m_canvas(canvas)
+	, m_history(history)
 {
 	BuildButtons();
-	SetTool(std::make_unique<CDragState>());
+	SetTool(std::make_unique<CDragState>(m_history));
 }
 
 void CToolbar::SetTool(std::unique_ptr<IToolState> tool)
@@ -39,7 +42,7 @@ void CToolbar::BuildButtons()
 
 	// 1. РЕЖИМЫ РАБОТЫ
 	addButton(PAD, DRAG_BUTTON_LABEL, COLOR_DRAG, [this]() {
-		SetTool(std::make_unique<CDragState>());
+		SetTool(std::make_unique<CDragState>(m_history));
 		m_isFillMode = false;
 	});
 
@@ -47,38 +50,33 @@ void CToolbar::BuildButtons()
 		SetTool(std::make_unique<CFillState>(
 			[this]() { return m_currentOutlineColor; },
 			[this]() { return m_currentFillColor; },
-			[this]() { return m_currentThickness; }));
+			[this]() { return m_currentThickness; },
+			m_history));
 		m_isFillMode = true;
 	});
 
 	// 2. ДОБАВЛЕНИЕ ФИГУР
 	addButton(PAD + 2 * (BTN + PAD), TRIANGLE_BUTTON_LABEL, COLOR_ADD, [this]() {
-		SetTool(std::make_unique<CAddShapeState>(TRIANGLE_BUTTON_LABEL, [](sf::Vector2f p) {
-			return std::make_unique<CTriangle>(
-				CPoint(p.x, p.y),
-				CPoint(p.x + TRIANGLE_DEFAULT_SIZE, p.y),
-				CPoint(p.x + TRIANGLE_OFFSET_X, p.y + TRIANGLE_DEFAULT_SIZE),
-				DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
-		}));
+		SetTool(std::make_unique<CAddShapeState>(TRIANGLE_BUTTON_LABEL, [](sf::Vector2f p) { return std::make_unique<CTriangle>(
+																								 CPoint(p.x, p.y),
+																								 CPoint(p.x + TRIANGLE_DEFAULT_SIZE, p.y),
+																								 CPoint(p.x + TRIANGLE_OFFSET_X, p.y + TRIANGLE_DEFAULT_SIZE),
+																								 DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
 		m_isFillMode = false;
 	});
 
 	addButton(PAD + 3 * (BTN + PAD), RECTANGLE_BUTTON_LABEL, COLOR_ADD, [this]() {
-		SetTool(std::make_unique<CAddShapeState>(RECTANGLE_BUTTON_LABEL, [](sf::Vector2f p) {
-			return std::make_unique<CRectangle>(
-				CPoint(p.x, p.y),
-				RECTANGLE_DEFAULT_WIDTH, RECTANGLE_DEFAULT_HEIGHT,
-				DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
-		}));
+		SetTool(std::make_unique<CAddShapeState>(RECTANGLE_BUTTON_LABEL, [](sf::Vector2f p) { return std::make_unique<CRectangle>(
+																								  CPoint(p.x, p.y),
+																								  RECTANGLE_DEFAULT_WIDTH, RECTANGLE_DEFAULT_HEIGHT,
+																								  DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
 		m_isFillMode = false;
 	});
 
 	addButton(PAD + 4 * (BTN + PAD), CIRCLE_BUTTON_LABEL, COLOR_ADD, [this]() {
-		SetTool(std::make_unique<CAddShapeState>(CIRCLE_BUTTON_LABEL, [](sf::Vector2f p) {
-			return std::make_unique<CCircle>(
-				CPoint(p.x, p.y), CIRCLE_DEFAULT_RADIUS,
-				DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
-		}));
+		SetTool(std::make_unique<CAddShapeState>(CIRCLE_BUTTON_LABEL, [](sf::Vector2f p) { return std::make_unique<CCircle>(
+																							   CPoint(p.x, p.y), CIRCLE_DEFAULT_RADIUS,
+																							   DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
 		m_isFillMode = false;
 	});
 

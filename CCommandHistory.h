@@ -6,14 +6,8 @@
 class CCommandHistory
 {
 public:
-	void ExecuteCommand(std::unique_ptr<ICommand> command)
-	{
-		command->Execute();
-		m_history.push_back(std::move(command));
-	}
-
+	void ExecuteCommand(std::unique_ptr<ICommand> command);
 	void Undo();
-
 	bool CanUndo();
 
 private:

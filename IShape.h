@@ -2,6 +2,7 @@
 #include "CCompositeMemento.h"
 #include "CShapeMemento.h"
 #include "ICanvasDrawable.h"
+#include "IShapeVisitor.h"
 #include <cstdint>
 #include <string>
 
@@ -30,4 +31,6 @@ public:
 
 	virtual std::unique_ptr<IMemento> CreateMemento() const = 0;
 	virtual void RestoreFromMemento(const IMemento& memento) = 0;
+
+	virtual void Accept(IShapeVisitor& visitor) = 0;
 };

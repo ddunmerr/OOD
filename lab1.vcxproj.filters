@@ -132,6 +132,18 @@
     <ClCompile Include="CCommandHistory.cpp">
       <Filter>Исходные файлы\Command</Filter>
     </ClCompile>
+    <ClCompile Include="CFillColorVisitor.cpp">
+      <Filter>Исходные файлы\Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="COutlineColorVisitor.cpp">
+      <Filter>Исходные файлы\Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="CThicknessVisitor.cpp">
+      <Filter>Исходные файлы\Visitor</Filter>
+    </ClCompile>
+    <ClCompile Include="CDragCommand.cpp">
+      <Filter>Исходные файлы\Command</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="consts.h">
@@ -225,6 +237,21 @@
       <Filter>Файлы заголовков\Memento</Filter>
     </ClInclude>
     <ClInclude Include="CCommandHistory.h">
+      <Filter>Файлы заголовков\Command</Filter>
+    </ClInclude>
+    <ClInclude Include="IShapeVisitor.h">
+      <Filter>Файлы заголовков\Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="CFillColorVisitor.h">
+      <Filter>Файлы заголовков\Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="COutlineColorVisitor.h">
+      <Filter>Файлы заголовков\Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="CThicknessVisitor.h">
+      <Filter>Файлы заголовков\Visitor</Filter>
+    </ClInclude>
+    <ClInclude Include="CDragCommand.h">
       <Filter>Файлы заголовков\Command</Filter>
     </ClInclude>
   </ItemGroup>

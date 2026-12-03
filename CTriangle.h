@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "CPoint.h"
 #include "IMemento.h"
+#include "IShapeVisitor.h"
 #include "ISolidShape.h"
 #include "ShapeFormatter.h"
 #include <algorithm>
@@ -34,6 +35,8 @@ public:
 
 	std::unique_ptr<IMemento> CreateMemento() const override;
 	void RestoreFromMemento(const IMemento& memento) override;
+
+	void Accept(IShapeVisitor& visitor) override;
 
 private:
 	double GetSideLength(const CPoint& point1, const CPoint& point2) const;

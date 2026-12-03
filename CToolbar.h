@@ -2,6 +2,7 @@
 #include "CButton.h"
 #include "CCanvasAdapter.h"
 #include "CCircle.h"
+#include "CCommandHistory.h"
 #include "CModifyShapesCommand.h"
 #include "CRectangle.h"
 #include "CSelectionController.h"
@@ -23,7 +24,8 @@ class CToolbar
 public:
 	CToolbar(CShapeController& controller,
 		CSelectionController& selection,
-		CCanvasAdapter& canvas);
+		CCanvasAdapter& canvas,
+		CCommandHistory& history);
 
 	void HandleEvent(const sf::Event& event);
 	void Draw(sf::RenderWindow& window) const;
@@ -41,6 +43,7 @@ private:
 	CShapeController& m_controller;
 	CSelectionController& m_selection;
 	CCanvasAdapter& m_canvas;
+	CCommandHistory& m_history;
 
 	std::unique_ptr<IToolState> m_tool;
 	std::vector<std::unique_ptr<CButton>> m_buttons;

@@ -111,3 +111,8 @@ void CTriangle::RestoreFromMemento(const IMemento& memento)
 	m_fillColor = shapeMemento->GetFillColor();
 	m_outlineThickness = shapeMemento->GetOutlineThickness();
 }
+
+void CTriangle::Accept(IShapeVisitor& visitor)
+{
+	visitor.Visit(*this);
+}

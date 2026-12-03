@@ -145,3 +145,12 @@ void CCompositeShape::RestoreFromMemento(const IMemento& memento)
 		m_children[i]->RestoreFromMemento(*childrenMementos[i]);
 	}
 }
+
+void CCompositeShape::Accept(IShapeVisitor& visitor)
+{
+	visitor.Visit(*this);
+	for (auto& child : m_children)
+	{
+		child->Accept(visitor);
+	}
+}

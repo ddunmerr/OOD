@@ -13,40 +13,30 @@ void CModifyShapesCommand::Execute()
 		return;
 	}
 
-	for (IShape* s : m_shapes)
+	m_mementos.clear();
+	for (IShape* shape : m_shapes)
 	{
-		if (s)
+		if (shape)
 		{
-			m_action(s);
+			m_mementos.push_back(shape->CreateMemento());
 		}
 	}
-}
 
-void CModifyShapesCommand::Execute()
-{
-	if (!m_action)
-		return;
-
-	// Сохраняем состояние ПЕРЕД изменением
-	m_mementos.clear();
-	for (IShape* s : m_shapes)
+	for (IShape* shape : m_shapes)
 	{
-		if (s)
-			m_mementos.push_back(s->CreateMemento());
-	}
-
-	// Выполняем действие
-	for (IShape* s : m_shapes)
-	{
-		if (s)
-			m_action(s);
+		if (shape)
+		{
+			m_action(shape);
+		}
 	}
 }
 
 void CModifyShapesCommand::Undo()
 {
 	if (m_mementos.size() != m_shapes.size())
+	{
 		return;
+	}
 
 	// Восстанавливаем состояние
 	for (size_t i = 0; i < m_shapes.size(); ++i)

@@ -1,10 +1,13 @@
 #include "CFillState.h"
+#include "CCommandHistory.h"
+#include "CModifyShapesCommand.h"
 #include "CSelectionController.h"
 
-CFillState::CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness)
+CFillState::CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness, CCommandHistory& history)
 	: m_getOutlineColor(std::move(getOutline))
 	, m_getFillColor(std::move(getFill))
 	, m_getThickness(std::move(getThickness))
+	, m_history(history)
 {
 }
 
@@ -14,15 +17,18 @@ bool CFillState::HandleEvent(const sf::Event& event, CSelectionController& selec
 	{
 		if (mp->button == sf::Mouse::Button::Left)
 		{
-			IShape* hit = selection.FindTopmostShapeAt(CPoint(mp->position.x, mp->position.y));
+			IShape* hit = selection.FindTopmostShapeAt(
+				CPoint(mp->position.x, mp->position.y));
 			if (hit)
 			{
-				CModifyShapesCommand cmd({ hit }, [&](IShape* s) {
-					s->SetOutlineColor(m_getOutlineColor());
-					s->SetFillColor(m_getFillColor());
-					s->SetOutlineThickness(m_getThickness());
-				});
-				cmd.Execute();
+				auto cmd = std::make_unique<CModifyShapesCommand>(
+					std::vector<IShape*>{ hit },
+					[this](IShape* s) {
+						s->SetOutlineColor(m_getOutlineColor());
+						s->SetFillColor(m_getFillColor());
+						s->SetOutlineThickness(m_getThickness());
+					});
+				m_history.ExecuteCommand(std::move(cmd));
 				return true;
 			}
 		}

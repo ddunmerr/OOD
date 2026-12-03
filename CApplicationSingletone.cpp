@@ -24,7 +24,9 @@ void CApplicationSingletone::Run(const std::string& inputFile)
 
 	m_canvas = std::make_unique<CCanvasAdapter>(m_window);
 	m_selectionController = std::make_unique<CSelectionController>(*m_controller);
-	m_toolbar = std::make_unique<CToolbar>(*m_controller, *m_selectionController, *m_canvas);
+	m_history = std::make_unique<CCommandHistory>();
+
+	m_toolbar = std::make_unique<CToolbar>(*m_controller, *m_selectionController, *m_canvas, *m_history);
 
 	while (m_window.isOpen())
 	{
@@ -43,8 +45,17 @@ void CApplicationSingletone::ProcessEvents()
 			continue;
 		}
 
-		m_selectionController->HandleEvent(*event);
+		if (auto* kp = event->getIf<sf::Event::KeyPressed>())
+		{
+			bool ctrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
+			if (ctrl && kp->code == sf::Keyboard::Key::Z)
+			{
+				m_history->Undo();
+				continue;
+			}
+		}
 
+		m_selectionController->HandleEvent(*event);
 		m_toolbar->HandleEvent(*event);
 	}
 }

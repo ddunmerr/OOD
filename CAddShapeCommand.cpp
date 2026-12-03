@@ -6,12 +6,6 @@ CAddShapeCommand::CAddShapeCommand(std::vector<std::unique_ptr<IShape>>& shapes,
 	, m_newShape(std::move(newShape))
 {
 }
-
-void CAddShapeCommand::Execute()
-{
-	m_shapes.push_back(std::move(m_newShape));
-}
-
 void CAddShapeCommand::Execute()
 {
 	m_addedIndex = m_shapes.size();
