@@ -1,9 +1,11 @@
 #pragma once
 #include "stdafx.h"
 #include "CPoint.h"
+#include "CShapeMemento.h"
 #include "ISolidShape.h"
 #include "ShapeFormatter.h"
 #include "consts.h"
+#include <algorithm>
 #include <numbers>
 
 class CCircle : public ISolidShape
@@ -30,6 +32,9 @@ public:
 	void SetOutlineColor(uint32_t color) override;
 	void SetFillColor(uint32_t color) override;
 	void SetOutlineThickness(double thickness) override;
+
+	std::unique_ptr<IMemento> CreateMemento() const override;
+	void RestoreFromMemento(const IMemento& memento) override;
 
 private:
 	CPoint m_center;

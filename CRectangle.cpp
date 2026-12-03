@@ -65,3 +65,25 @@ double CRectangle::GetHeight() const { return m_height; }
 void CRectangle::SetOutlineColor(uint32_t color) { m_outlineColor = color; }
 void CRectangle::SetFillColor(uint32_t color) { m_fillColor = color; }
 void CRectangle::SetOutlineThickness(double thickness) { m_outlineThickness = thickness; }
+
+std::unique_ptr<IMemento> CRectangle::CreateMemento() const
+{
+	return std::make_unique<CShapeMemento>(
+		m_leftTop.GetX(), m_leftTop.GetY(),
+		m_outlineColor, m_fillColor, m_outlineThickness);
+}
+
+void CRectangle::RestoreFromMemento(const IMemento& memento)
+{
+	const auto* shapeMemento = dynamic_cast<const CShapeMemento*>(&memento);
+	if (!shapeMemento)
+		return;
+
+	double dx = shapeMemento->GetX() - m_leftTop.GetX();
+	double dy = shapeMemento->GetY() - m_leftTop.GetY();
+	Move(dx, dy);
+
+	m_outlineColor = shapeMemento->GetOutlineColor();
+	m_fillColor = shapeMemento->GetFillColor();
+	m_outlineThickness = shapeMemento->GetOutlineThickness();
+}

@@ -89,3 +89,25 @@ CPoint CTriangle::GetVertex3() const { return m_vertex3; }
 void CTriangle::SetOutlineColor(uint32_t color) { m_outlineColor = color; }
 void CTriangle::SetFillColor(uint32_t color) { m_fillColor = color; }
 void CTriangle::SetOutlineThickness(double thickness) { m_outlineThickness = thickness; }
+
+std::unique_ptr<IMemento> CTriangle::CreateMemento() const
+{
+	return std::make_unique<CShapeMemento>(
+		m_vertex1.GetX(), m_vertex1.GetY(),
+		m_outlineColor, m_fillColor, m_outlineThickness);
+}
+
+void CTriangle::RestoreFromMemento(const IMemento& memento)
+{
+	const auto* shapeMemento = dynamic_cast<const CShapeMemento*>(&memento);
+	if (!shapeMemento)
+		return;
+
+	double dx = shapeMemento->GetX() - m_vertex1.GetX();
+	double dy = shapeMemento->GetY() - m_vertex1.GetY();
+	Move(dx, dy);
+
+	m_outlineColor = shapeMemento->GetOutlineColor();
+	m_fillColor = shapeMemento->GetFillColor();
+	m_outlineThickness = shapeMemento->GetOutlineThickness();
+}

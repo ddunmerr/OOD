@@ -37,9 +37,6 @@
     <Filter Include="Файлы заголовков\Command">
       <UniqueIdentifier>{866f41f4-faf1-4aa7-bb36-c9d6fc085437}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Файлы заголовков\Canvas">
-      <UniqueIdentifier>{ce128366-8159-4c15-883d-dfe7a8603795}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Файлы заголовков\Toolbar">
       <UniqueIdentifier>{2d71f0ff-369c-4c81-9918-bc2d550045fe}</UniqueIdentifier>
     </Filter>
@@ -54,6 +51,21 @@
     </Filter>
     <Filter Include="Исходные файлы\Selection">
       <UniqueIdentifier>{17806cc8-defa-47cf-a9e9-470d30bf12b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Memento">
+      <UniqueIdentifier>{2db16d04-bc84-4e1d-af38-b8b6f1c60bb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Memento">
+      <UniqueIdentifier>{641ba2ac-0065-4452-88a3-f0d57ad3556b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Visitor">
+      <UniqueIdentifier>{63780c26-fac4-44d8-b1ea-73a6537432c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Visitor">
+      <UniqueIdentifier>{3f38ef1d-9904-40e5-ac38-6f81b38ef19f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Canvas">
+      <UniqueIdentifier>{ce128366-8159-4c15-883d-dfe7a8603795}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -116,6 +128,9 @@
     </ClCompile>
     <ClCompile Include="CAddShapeState.cpp">
       <Filter>Исходные файлы\Toolbar</Filter>
+    </ClCompile>
+    <ClCompile Include="CCommandHistory.cpp">
+      <Filter>Исходные файлы\Command</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -199,6 +214,18 @@
     </ClInclude>
     <ClInclude Include="CAddShapeState.h">
       <Filter>Файлы заголовков\Toolbar</Filter>
+    </ClInclude>
+    <ClInclude Include="CShapeMemento.h">
+      <Filter>Файлы заголовков\Memento</Filter>
+    </ClInclude>
+    <ClInclude Include="IMemento.h">
+      <Filter>Файлы заголовков\Memento</Filter>
+    </ClInclude>
+    <ClInclude Include="CCompositeMemento.h">
+      <Filter>Файлы заголовков\Memento</Filter>
+    </ClInclude>
+    <ClInclude Include="CCommandHistory.h">
+      <Filter>Файлы заголовков\Command</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

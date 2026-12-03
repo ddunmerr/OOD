@@ -116,3 +116,32 @@ void CCompositeShape::SetOutlineThickness(double thickness)
 			child->SetOutlineThickness(thickness);
 		});
 }
+
+std::unique_ptr<IMemento> CCompositeShape::CreateMemento() const
+{
+	CCompositeMemento::ChildrenMementos childrenMementos;
+	childrenMementos.reserve(m_children.size());
+
+	for (const auto& child : m_children)
+	{
+		childrenMementos.push_back(child->CreateMemento());
+	}
+
+	return std::make_unique<CCompositeMemento>(std::move(childrenMementos));
+}
+
+void CCompositeShape::RestoreFromMemento(const IMemento& memento)
+{
+	const auto* compositeMemento = dynamic_cast<const CCompositeMemento*>(&memento);
+	if (!compositeMemento)
+		return;
+
+	const auto& childrenMementos = compositeMemento->GetChildren();
+	if (childrenMementos.size() != m_children.size())
+		return;
+
+	for (size_t i = 0; i < m_children.size(); ++i)
+	{
+		m_children[i]->RestoreFromMemento(*childrenMementos[i]);
+	}
+}

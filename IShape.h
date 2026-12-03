@@ -1,4 +1,6 @@
 #pragma once
+#include "CCompositeMemento.h"
+#include "CShapeMemento.h"
 #include "ICanvasDrawable.h"
 #include <cstdint>
 #include <string>
@@ -25,4 +27,7 @@ public:
 	virtual void SetOutlineColor(uint32_t color) = 0;
 	virtual void SetFillColor(uint32_t color) = 0;
 	virtual void SetOutlineThickness(double thickness) = 0;
+
+	virtual std::unique_ptr<IMemento> CreateMemento() const = 0;
+	virtual void RestoreFromMemento(const IMemento& memento) = 0;
 };

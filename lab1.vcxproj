@@ -149,6 +149,7 @@
     <ClCompile Include="CButton.cpp" />
     <ClCompile Include="CCanvasAdapter.cpp" />
     <ClCompile Include="CCircle.cpp" />
+    <ClCompile Include="CCommandHistory.cpp" />
     <ClCompile Include="CCompositeShape.cpp" />
     <ClCompile Include="CDragState.cpp" />
     <ClCompile Include="CFillState.cpp" />
@@ -171,6 +172,8 @@
     <ClInclude Include="CButton.h" />
     <ClInclude Include="CCanvasAdapter.h" />
     <ClInclude Include="CCircle.h" />
+    <ClInclude Include="CCommandHistory.h" />
+    <ClInclude Include="CCompositeMemento.h" />
     <ClInclude Include="CCompositeShape.h" />
     <ClInclude Include="CDragState.h" />
     <ClInclude Include="CFillState.h" />
@@ -181,12 +184,14 @@
     <ClInclude Include="CSelectionController.h" />
     <ClInclude Include="CShapeController.h" />
     <ClInclude Include="CShapeDrawer.h" />
+    <ClInclude Include="CShapeMemento.h" />
     <ClInclude Include="CShapeParser.h" />
     <ClInclude Include="CToolbar.h" />
     <ClInclude Include="CTriangle.h" />
     <ClInclude Include="ICanvas.h" />
     <ClInclude Include="ICanvasDrawable.h" />
     <ClInclude Include="ICommand.h" />
+    <ClInclude Include="IMemento.h" />
     <ClInclude Include="IShape.h" />
     <ClInclude Include="ISolidShape.h" />
     <ClInclude Include="IToolState.h" />

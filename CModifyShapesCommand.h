@@ -12,8 +12,10 @@ public:
 
 	CModifyShapesCommand(const std::vector<IShape*>& shapes, Action action);
 	void Execute() override;
+	void Undo() override;
 
 private:
 	std::vector<IShape*> m_shapes;
 	Action m_action;
+	std::vector<std::unique_ptr<IMemento>> m_mementos;
 };
