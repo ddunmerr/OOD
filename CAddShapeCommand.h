@@ -1,5 +1,6 @@
 #pragma once
 #include "ICommand.h"
+#include "IMemento.h"
 #include "IShape.h"
 #include <iostream>
 #include <memory>

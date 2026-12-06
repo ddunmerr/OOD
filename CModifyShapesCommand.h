@@ -1,6 +1,7 @@
 #pragma once
 #include "CShapeMemento.h"
 #include "ICommand.h"
+#include "IMemento.h"
 #include "IShape.h"
 #include <functional>
 #include <utility>

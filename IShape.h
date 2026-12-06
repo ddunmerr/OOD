@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <string>
 
+class IMemento;
 struct CRectD
 {
 	double left, top, right, bottom;

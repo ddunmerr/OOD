@@ -1,6 +1,7 @@
 #pragma once
 // #include "CCommandHistory.h"
 #include "CShapeMemento.h"
+#include "IMemento.h"
 #include "IShape.h"
 #include "IToolState.h"
 #include <memory>
@@ -21,5 +22,5 @@ private:
 	sf::Vector2f m_startMousePos;
 
 	std::vector<IShape*> m_draggedShapes;
-	std::vector<std::unique_ptr<CShapeMemento>> m_dragMementos;
+	std::vector<std::unique_ptr<IMemento>> m_dragMementos;
 };

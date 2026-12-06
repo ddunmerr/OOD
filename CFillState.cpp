@@ -17,16 +17,19 @@ bool CFillState::HandleEvent(const sf::Event& event, CSelectionController& selec
 	{
 		if (mp->button == sf::Mouse::Button::Left)
 		{
-			IShape* hit = selection.FindTopmostShapeAt(
-				CPoint(mp->position.x, mp->position.y));
+			IShape* hit = selection.FindTopmostShapeAt(CPoint(mp->position.x, mp->position.y));
 			if (hit)
 			{
 				auto cmd = std::make_unique<CModifyShapesCommand>(
 					std::vector<IShape*>{ hit },
 					[this](IShape* s) {
-						s->SetOutlineColor(m_getOutlineColor());
-						s->SetFillColor(m_getFillColor());
-						s->SetOutlineThickness(m_getThickness());
+						COutlineColorVisitor outlineVisitor(m_getOutlineColor());
+						CFillColorVisitor fillVisitor(m_getFillColor());
+						CThicknessVisitor thicknessVisitor(m_getThickness());
+
+						s->Accept(outlineVisitor);
+						s->Accept(fillVisitor);
+						s->Accept(thicknessVisitor);
 					});
 				m_history.ExecuteCommand(std::move(cmd));
 				return true;

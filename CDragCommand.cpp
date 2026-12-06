@@ -1,7 +1,7 @@
 #include "CDragCommand.h"
 
 CDragCommand::CDragCommand(std::vector<IShape*> shapes,
-	std::vector<std::unique_ptr<CShapeMemento>> mementos)
+	std::vector<std::unique_ptr<IMemento>> mementos)
 	: m_shapes(std::move(shapes))
 	, m_mementos(std::move(mementos))
 {
