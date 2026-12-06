@@ -5,9 +5,9 @@
         "ProvidedModule": "",
         "Includes": [
             "d:\\labs\\ood\\ood\\icommand.h",
+            "d:\\labs\\ood\\ood\\imemento.h",
             "d:\\labs\\ood\\ood\\ishape.h",
             "d:\\labs\\ood\\ood\\ccompositememento.h",
-            "d:\\labs\\ood\\ood\\imemento.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\memory",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime.h",
@@ -144,6 +144,7 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\sstream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\string",
             "d:\\labs\\ood\\ood\\consts.h",
+            "d:\\labs\\ood\\ood\\ishapevisitor.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\iostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\ostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_filebuf.hpp",

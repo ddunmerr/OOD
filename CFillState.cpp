@@ -22,14 +22,14 @@ bool CFillState::HandleEvent(const sf::Event& event, CSelectionController& selec
 			{
 				auto cmd = std::make_unique<CModifyShapesCommand>(
 					std::vector<IShape*>{ hit },
-					[this](IShape* s) {
+					[this](IShape* shape) {
 						COutlineColorVisitor outlineVisitor(m_getOutlineColor());
 						CFillColorVisitor fillVisitor(m_getFillColor());
 						CThicknessVisitor thicknessVisitor(m_getThickness());
 
-						s->Accept(outlineVisitor);
-						s->Accept(fillVisitor);
-						s->Accept(thicknessVisitor);
+						shape->Accept(outlineVisitor);
+						shape->Accept(fillVisitor);
+						shape->Accept(thicknessVisitor);
 					});
 				m_history.ExecuteCommand(std::move(cmd));
 				return true;
