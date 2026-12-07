@@ -19,5 +19,5 @@ public:
 private:
 	std::vector<IShape*> m_shapes;
 	Action m_action;
-	std::vector<std::unique_ptr<IMemento>> m_mementos; // Для Undo
+	std::vector<std::unique_ptr<IMemento>> m_mementos;
 };

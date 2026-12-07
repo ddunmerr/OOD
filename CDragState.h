@@ -1,13 +1,11 @@
 #pragma once
-// #include "CCommandHistory.h"
+#include "CCommandHistory.h"
 #include "CShapeMemento.h"
 #include "IMemento.h"
 #include "IShape.h"
 #include "IToolState.h"
 #include <memory>
 #include <vector>
-
-class CCommandHistory; // Forward declaration
 
 class CDragState : public IToolState
 {

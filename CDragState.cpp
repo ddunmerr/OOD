@@ -19,9 +19,8 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 			m_isDragging = true;
 			m_lastMousePos = { static_cast<float>(mp->position.x),
 				static_cast<float>(mp->position.y) };
-			m_startMousePos = m_lastMousePos; // ← запоминаем стартовую позицию
+			m_startMousePos = m_lastMousePos;
 
-			// Сохраняем memento всех выделенных фигур
 			m_draggedShapes = selection.GetSelected();
 			m_dragMementos.clear();
 			for (IShape* shape : m_draggedShapes)
@@ -58,7 +57,6 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 		{
 			m_isDragging = false;
 
-			// Проверяем, было ли реальное перемещение
 			sf::Vector2f endPos{ static_cast<float>(mr->position.x),
 				static_cast<float>(mr->position.y) };
 			float totalDx = endPos.x - m_startMousePos.x;
@@ -66,7 +64,6 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 
 			if (std::abs(totalDx) > 0.001f || std::abs(totalDy) > 0.001f)
 			{
-				// Создаём команду перетаскивания и добавляем в историю
 				auto cmd = std::make_unique<CDragCommand>(
 					m_draggedShapes, std::move(m_dragMementos));
 				m_history.ExecuteCommand(std::move(cmd));

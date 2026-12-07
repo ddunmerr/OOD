@@ -1,11 +1,9 @@
 #pragma once
 #include "CAddShapeCommand.h"
-// #include "CCommandHistory.h"
+#include "CCommandHistory.h"
 #include "IToolState.h"
 #include <functional>
 #include <string>
-
-class CCommandHistory; // Forward declaration
 
 class CAddShapeState : public IToolState
 {

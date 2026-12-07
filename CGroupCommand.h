@@ -19,6 +19,5 @@ private:
 	std::vector<IShape*> m_shapesToGroup;
 
 	std::vector<size_t> m_originalIndices;
-	std::vector<std::unique_ptr<IShape>> m_extractedShapes;
 	size_t m_compositeIndex = 0;
 };

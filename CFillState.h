@@ -1,13 +1,11 @@
 #pragma once
-// #include "CCommandHistory.h"
+#include "CCommandHistory.h"
 #include "CFillColorVisitor.h"
 #include "CModifyShapesCommand.h"
 #include "COutlineColorVisitor.h"
 #include "CThicknessVisitor.h"
 #include "IToolState.h"
 #include <functional>
-
-class CCommandHistory; // Forward declaration
 
 class CFillState : public IToolState
 {

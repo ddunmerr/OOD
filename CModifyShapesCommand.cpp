@@ -38,7 +38,6 @@ void CModifyShapesCommand::Undo()
 		return;
 	}
 
-	// Восстанавливаем состояние
 	for (size_t i = 0; i < m_shapes.size(); ++i)
 	{
 		if (m_shapes[i] && m_mementos[i])

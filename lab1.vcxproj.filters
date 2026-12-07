@@ -55,9 +55,6 @@
     <Filter Include="Файлы заголовков\Memento">
       <UniqueIdentifier>{2db16d04-bc84-4e1d-af38-b8b6f1c60bb7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Исходные файлы\Memento">
-      <UniqueIdentifier>{641ba2ac-0065-4452-88a3-f0d57ad3556b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Исходные файлы\Visitor">
       <UniqueIdentifier>{63780c26-fac4-44d8-b1ea-73a6537432c5}</UniqueIdentifier>
     </Filter>

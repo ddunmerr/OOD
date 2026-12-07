@@ -10,49 +10,44 @@ CGroupCommand::CGroupCommand(std::vector<std::unique_ptr<IShape>>& shapes,
 
 void CGroupCommand::Execute()
 {
-	auto composite = std::make_unique<CCompositeShape>();
-	m_extractedShapes.clear();
 	m_originalIndices.clear();
-
-	for (IShape* shapePtr : m_shapesToGroup)
+	for (IShape* ptr : m_shapesToGroup)
 	{
-		if (!shapePtr)
+		if (!ptr)
 		{
 			continue;
 		}
-
 		for (size_t i = 0; i < m_shapes.size(); ++i)
 		{
-			if (m_shapes[i].get() == shapePtr)
+			if (m_shapes[i].get() == ptr)
 			{
 				m_originalIndices.push_back(i);
 				break;
 			}
 		}
 	}
+	std::sort(m_originalIndices.begin(), m_originalIndices.end());
+	m_originalIndices.erase(
+		std::unique(m_originalIndices.begin(), m_originalIndices.end()),
+		m_originalIndices.end());
 
 	if (m_originalIndices.empty())
 	{
 		return;
 	}
 
-	std::sort(m_originalIndices.rbegin(), m_originalIndices.rend());
-
-	for (size_t idx : m_originalIndices)
+	std::vector<std::unique_ptr<IShape>> taken;
+	for (auto it = m_originalIndices.rbegin(); it != m_originalIndices.rend(); ++it)
 	{
-		if (idx < m_shapes.size() && m_shapes[idx])
-		{
-			m_extractedShapes.push_back(std::move(m_shapes[idx]));
-			m_shapes.erase(m_shapes.begin() + idx);
-		}
+		taken.push_back(std::move(m_shapes[*it]));
+		m_shapes.erase(m_shapes.begin() + *it);
 	}
+	std::reverse(taken.begin(), taken.end());
 
-	for (auto& shape : m_extractedShapes)
+	auto composite = std::make_unique<CCompositeShape>();
+	for (auto& shape : taken)
 	{
-		if (shape)
-		{
-			composite->Add(std::move(shape));
-		}
+		composite->Add(std::move(shape));
 	}
 
 	m_compositeIndex = m_shapes.size();
@@ -61,19 +56,23 @@ void CGroupCommand::Execute()
 
 void CGroupCommand::Undo()
 {
-	if (m_compositeIndex < m_shapes.size())
+	if (m_compositeIndex >= m_shapes.size() || !m_shapes[m_compositeIndex])
 	{
-		m_shapes.erase(m_shapes.begin() + m_compositeIndex);
+		return;
 	}
 
-	std::sort(m_originalIndices.begin(), m_originalIndices.end());
-
-	for (size_t i = 0; i < m_originalIndices.size(); ++i)
+	auto* composite = dynamic_cast<CCompositeShape*>(m_shapes[m_compositeIndex].get());
+	if (!composite)
 	{
-		size_t idx = m_originalIndices[i];
-		m_shapes.insert(m_shapes.begin() + idx, std::move(m_extractedShapes[i]));
+		return;
 	}
 
-	m_extractedShapes.clear();
-	m_originalIndices.clear();
+	auto children = composite->ReleaseChildren();
+	m_shapes.erase(m_shapes.begin() + m_compositeIndex);
+
+	for (size_t i = 0; i < m_originalIndices.size() && i < children.size(); ++i)
+	{
+		size_t idx = std::min(m_originalIndices[i], m_shapes.size());
+		m_shapes.insert(m_shapes.begin() + idx, std::move(children[i]));
+	}
 }

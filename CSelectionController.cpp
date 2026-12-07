@@ -138,7 +138,7 @@ void CSelectionController::GroupSelected()
 
 void CSelectionController::UngroupSelected()
 {
-	RemoveInvalidSelection(); // Сначала чистим мусор
+	RemoveInvalidSelection();
 
 	if (m_selectedShapes.size() != SINGLE_SELECTED_SHAPE)
 	{
@@ -155,7 +155,6 @@ void CSelectionController::UngroupSelected()
 		return;
 	}
 
-	// Находим реальный индекс композита в векторе контроллера
 	auto& shapes = m_shapeController.GetShapes();
 	size_t index = 0;
 	bool found = false;
@@ -173,11 +172,9 @@ void CSelectionController::UngroupSelected()
 	if (!found)
 		return;
 
-	// Создаем команду, передавая ИНДЕКС, а не указатель
 	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
 	m_history.ExecuteCommand(std::move(cmd));
 
-	// После разгруппировки выделение должно обновиться (опционально)
 	m_selectedShapes.clear();
 }
 
