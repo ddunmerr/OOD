@@ -144,6 +144,12 @@
     <ClCompile Include="CDragCommand.cpp">
       <Filter>Исходные файлы\Command</Filter>
     </ClCompile>
+    <ClCompile Include="CGroupCommand.cpp">
+      <Filter>Исходные файлы\Command</Filter>
+    </ClCompile>
+    <ClCompile Include="CUngroupCommand.cpp">
+      <Filter>Исходные файлы\Command</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="consts.h">
@@ -252,6 +258,12 @@
       <Filter>Файлы заголовков\Visitor</Filter>
     </ClInclude>
     <ClInclude Include="CDragCommand.h">
+      <Filter>Файлы заголовков\Command</Filter>
+    </ClInclude>
+    <ClInclude Include="CGroupCommand.h">
+      <Filter>Файлы заголовков\Command</Filter>
+    </ClInclude>
+    <ClInclude Include="CUngroupCommand.h">
       <Filter>Файлы заголовков\Command</Filter>
     </ClInclude>
   </ItemGroup>

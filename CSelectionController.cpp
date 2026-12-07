@@ -1,7 +1,10 @@
 #include "CSelectionController.h"
+#include "CGroupCommand.h"
+#include "CUngroupCommand.h"
 
-CSelectionController::CSelectionController(CShapeController& shapeController)
+CSelectionController::CSelectionController(CShapeController& shapeController, CCommandHistory& history)
 	: m_shapeController(shapeController)
+	, m_history(history)
 {
 }
 
@@ -76,7 +79,7 @@ IShape* CSelectionController::FindTopmostShapeAt(CPoint point) const
 	const auto& shapes = m_shapeController.GetShapes();
 	auto it = std::find_if(shapes.rbegin(), shapes.rend(),
 		[&point](const auto& shape) {
-			return shape->ContainsPoint(point);
+			return shape && shape->ContainsPoint(point);
 		});
 
 	return (it != shapes.rend()) ? it->get() : nullptr;
@@ -119,62 +122,92 @@ void CSelectionController::GroupSelected()
 		return;
 	}
 
-	auto composite = std::make_unique<CCompositeShape>();
-	auto& shapes = m_shapeController.GetShapes();
+	RemoveInvalidSelection();
 
-	auto partitionPoint = std::partition(shapes.begin(), shapes.end(),
-		[this](const auto& shape) {
-			return std::find(m_selectedShapes.begin(), m_selectedShapes.end(), shape.get())
-				!= m_selectedShapes.end();
-		});
+	auto cmd = std::make_unique<CGroupCommand>(m_shapeController.GetShapes(), m_selectedShapes);
+	m_history.ExecuteCommand(std::move(cmd));
+	CleanupNullShapes();
 
-	for (auto it = shapes.begin(); it != partitionPoint; ++it)
-	{
-		composite->Add(std::move(*it));
-	}
-
-	shapes.erase(shapes.begin(), partitionPoint);
-
-	shapes.push_back(std::move(composite));
 	m_selectedShapes.clear();
-	m_selectedShapes.push_back(shapes.back().get());
+	auto& shapes = m_shapeController.GetShapes();
+	if (!shapes.empty())
+	{
+		m_selectedShapes.push_back(shapes.back().get());
+	}
 }
 
 void CSelectionController::UngroupSelected()
 {
+	RemoveInvalidSelection(); // Сначала чистим мусор
+
 	if (m_selectedShapes.size() != SINGLE_SELECTED_SHAPE)
 	{
 		return;
 	}
 
-	auto* selected = m_selectedShapes.front();
+	IShape* selected = m_selectedShapes.front();
+	if (!selected)
+		return;
+
 	auto* composite = dynamic_cast<CCompositeShape*>(selected);
 	if (composite == nullptr)
 	{
 		return;
 	}
 
-	auto children = composite->ReleaseChildren();
-
+	// Находим реальный индекс композита в векторе контроллера
 	auto& shapes = m_shapeController.GetShapes();
-	for (auto it = shapes.begin(); it != shapes.end(); ++it)
+	size_t index = 0;
+	bool found = false;
+
+	for (const auto& shapePtr : shapes)
 	{
-		if (it->get() == composite)
+		if (shapePtr.get() == composite)
 		{
-			it = shapes.erase(it);
+			found = true;
 			break;
 		}
+		++index;
 	}
 
-	for (auto& child : children)
-	{
-		shapes.push_back(std::move(child));
-	}
+	if (!found)
+		return;
 
+	// Создаем команду, передавая ИНДЕКС, а не указатель
+	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
+	m_history.ExecuteCommand(std::move(cmd));
+
+	// После разгруппировки выделение должно обновиться (опционально)
 	m_selectedShapes.clear();
 }
 
 std::vector<std::unique_ptr<IShape>>& CSelectionController::GetShapes()
 {
 	return m_shapeController.GetShapes();
+}
+
+void CSelectionController::RemoveInvalidSelection()
+{
+	const auto& shapes = m_shapeController.GetShapes();
+	m_selectedShapes.erase(
+		std::remove_if(m_selectedShapes.begin(), m_selectedShapes.end(),
+			[&shapes](IShape* s) {
+				if (!s)
+					return true;
+				return std::find_if(shapes.begin(), shapes.end(),
+						   [s](const std::unique_ptr<IShape>& up) {
+							   return up.get() == s;
+						   })
+					== shapes.end();
+			}),
+		m_selectedShapes.end());
+}
+
+void CSelectionController::CleanupNullShapes()
+{
+	auto& shapes = m_shapeController.GetShapes();
+	shapes.erase(
+		std::remove_if(shapes.begin(), shapes.end(),
+			[](const std::unique_ptr<IShape>& ptr) { return !ptr; }),
+		shapes.end());
 }

@@ -4,6 +4,9 @@ void CShapeDrawer::DrawAll(const std::vector<std::unique_ptr<IShape>>& shapes, I
 {
 	for (const auto& shape : shapes)
 	{
-		shape->Draw(canvas);
+		if (shape)
+		{
+			shape->Draw(canvas);
+		}
 	}
 }

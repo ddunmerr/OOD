@@ -1,4 +1,5 @@
 #pragma once
+#include "CCommandHistory.h"
 #include "CCompositeShape.h"
 #include "CShapeController.h"
 #include "consts.h"
@@ -11,7 +12,7 @@
 class CSelectionController
 {
 public:
-	explicit CSelectionController(CShapeController& shapeController);
+	explicit CSelectionController(CShapeController& shapeController, CCommandHistory& history);
 
 	void HandleEvent(const sf::Event& event);
 	void DrawSelection(ICanvas& canvas) const;
@@ -22,8 +23,12 @@ public:
 	void SelectShapeAt(CPoint point, bool shiftPressed);
 	IShape* FindTopmostShapeAt(CPoint point) const;
 
+	void RemoveInvalidSelection();
+	void CleanupNullShapes();
+
 private:
 	CShapeController& m_shapeController;
+	CCommandHistory& m_history;
 	std::vector<IShape*> m_selectedShapes;
 
 	void HandleMouseButtonPressed(const sf::Event::MouseButtonPressed& event);
