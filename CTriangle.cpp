@@ -101,7 +101,9 @@ void CTriangle::RestoreFromMemento(const IMemento& memento)
 {
 	const auto* shapeMemento = dynamic_cast<const CShapeMemento*>(&memento);
 	if (!shapeMemento)
+	{
 		return;
+	}
 
 	double dx = shapeMemento->GetX() - m_vertex1.GetX();
 	double dy = shapeMemento->GetY() - m_vertex1.GetY();

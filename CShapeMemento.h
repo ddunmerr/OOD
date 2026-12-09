@@ -17,11 +17,11 @@ public:
 	{
 	}
 
-	double GetX() const { return m_x; }
-	double GetY() const { return m_y; }
-	uint32_t GetOutlineColor() const { return m_outlineColor; }
-	uint32_t GetFillColor() const { return m_fillColor; }
-	double GetOutlineThickness() const { return m_outlineThickness; }
+	double GetX() const;
+	double GetY() const;
+	uint32_t GetOutlineColor() const;
+	uint32_t GetFillColor() const;
+	double GetOutlineThickness() const;
 
 private:
 	double m_x;

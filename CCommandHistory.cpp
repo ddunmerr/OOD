@@ -17,8 +17,3 @@ void CCommandHistory::Undo()
 	m_history.pop_back();
 	command->Undo();
 }
-
-bool CCommandHistory::CanUndo()
-{
-	return !m_history.empty();
-}

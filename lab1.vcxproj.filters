@@ -64,6 +64,9 @@
     <Filter Include="Файлы заголовков\Canvas">
       <UniqueIdentifier>{ce128366-8159-4c15-883d-dfe7a8603795}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Memento">
+      <UniqueIdentifier>{0c42d886-3082-433b-8fd7-8a2e88108691}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="lab1.cpp">
@@ -146,6 +149,9 @@
     </ClCompile>
     <ClCompile Include="CUngroupCommand.cpp">
       <Filter>Исходные файлы\Command</Filter>
+    </ClCompile>
+    <ClCompile Include="CShapeMemento.cpp">
+      <Filter>Исходные файлы\Memento</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

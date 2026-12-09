@@ -163,6 +163,7 @@
     <ClCompile Include="CSelectionController.cpp" />
     <ClCompile Include="CShapeController.cpp" />
     <ClCompile Include="CShapeDrawer.cpp" />
+    <ClCompile Include="CShapeMemento.cpp" />
     <ClCompile Include="CShapeParser.cpp" />
     <ClCompile Include="CThicknessVisitor.cpp" />
     <ClCompile Include="CToolbar.cpp" />

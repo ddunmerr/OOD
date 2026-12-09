@@ -10,11 +10,15 @@ CUngroupCommand::CUngroupCommand(std::vector<std::unique_ptr<IShape>>& shapes, s
 void CUngroupCommand::Execute()
 {
 	if (m_compositeIndex >= m_shapes.size() || !m_shapes[m_compositeIndex])
+	{
 		return;
+	}
 
 	auto* composite = dynamic_cast<CCompositeShape*>(m_shapes[m_compositeIndex].get());
 	if (!composite)
+	{
 		return;
+	}
 
 	m_extractedChildren = composite->ReleaseChildren();
 	if (m_extractedChildren.empty())
