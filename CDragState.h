@@ -1,7 +1,6 @@
 #pragma once
-#include "CCommandHistory.h"
-#include "CShapeMemento.h"
-#include "IMemento.h"
+#include "CMementoHistory.h"
+#include "CShapesMemento.h"
 #include "IShape.h"
 #include "IToolState.h"
 #include <memory>
@@ -10,15 +9,15 @@
 class CDragState : public IToolState
 {
 public:
-	explicit CDragState(CCommandHistory& history);
+	explicit CDragState(CMementoHistory& history);
 	bool HandleEvent(const sf::Event& event, CSelectionController& selection) override;
 
 private:
-	CCommandHistory& m_history;
+	CMementoHistory& m_history;
+
 	bool m_isDragging = false;
 	sf::Vector2f m_lastMousePos;
 	sf::Vector2f m_startMousePos;
 
-	std::vector<IShape*> m_draggedShapes;
-	std::vector<std::unique_ptr<IMemento>> m_dragMementos;
+	std::unique_ptr<CShapesMemento> m_pendingSnapshot;
 };

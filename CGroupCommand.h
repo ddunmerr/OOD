@@ -12,12 +12,8 @@ public:
 		std::vector<IShape*> shapesToGroup);
 
 	void Execute() override;
-	void Undo() override;
 
 private:
 	std::vector<std::unique_ptr<IShape>>& m_shapes;
 	std::vector<IShape*> m_shapesToGroup;
-
-	std::vector<size_t> m_originalIndices;
-	size_t m_compositeIndex = 0;
 };

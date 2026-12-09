@@ -1,7 +1,6 @@
 #pragma once
 #include "stdafx.h"
 #include "CPoint.h"
-#include "IMemento.h"
 #include "IShapeVisitor.h"
 #include "ISolidShape.h"
 #include "ShapeFormatter.h"
@@ -33,8 +32,7 @@ public:
 	void SetFillColor(uint32_t color) override;
 	void SetOutlineThickness(double thickness) override;
 
-	std::unique_ptr<IMemento> CreateMemento() const override;
-	void RestoreFromMemento(const IMemento& memento) override;
+	std::unique_ptr<IShape> CreateCopy() const override;
 
 	void Accept(IShapeVisitor& visitor) override;
 

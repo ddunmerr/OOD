@@ -1,9 +1,9 @@
 #include "CToolbar.h"
 #include "CAddShapeState.h"
 #include "CCircle.h"
-#include "CCommandHistory.h"
 #include "CDragState.h"
 #include "CFillState.h"
+#include "CMementoHistory.h"
 #include "CRectangle.h"
 #include "CTriangle.h"
 #include <memory>
@@ -12,7 +12,7 @@
 CToolbar::CToolbar(CShapeController& controller,
 	CSelectionController& selection,
 	CCanvasAdapter& canvas,
-	CCommandHistory& history)
+	CMementoHistory& history)
 	: m_controller(controller)
 	, m_selection(selection)
 	, m_canvas(canvas)

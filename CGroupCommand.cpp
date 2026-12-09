@@ -1,4 +1,6 @@
 #include "CGroupCommand.h"
+#include "CCompositeShape.h"
+#include "consts.h"
 #include <algorithm>
 
 CGroupCommand::CGroupCommand(std::vector<std::unique_ptr<IShape>>& shapes,
@@ -10,7 +12,7 @@ CGroupCommand::CGroupCommand(std::vector<std::unique_ptr<IShape>>& shapes,
 
 void CGroupCommand::Execute()
 {
-	m_originalIndices.clear();
+	std::vector<size_t> indices;
 	for (IShape* ptr : m_shapesToGroup)
 	{
 		if (!ptr)
@@ -21,23 +23,23 @@ void CGroupCommand::Execute()
 		{
 			if (m_shapes[i].get() == ptr)
 			{
-				m_originalIndices.push_back(i);
+				indices.push_back(i);
 				break;
 			}
 		}
 	}
-	std::sort(m_originalIndices.begin(), m_originalIndices.end());
-	m_originalIndices.erase(
-		std::unique(m_originalIndices.begin(), m_originalIndices.end()),
-		m_originalIndices.end());
 
-	if (m_originalIndices.empty())
+	std::sort(indices.begin(), indices.end());
+	indices.erase(std::unique(indices.begin(), indices.end()), indices.end());
+
+	if (indices.size() < MIN_SHAPES_FOR_GROUP)
 	{
 		return;
 	}
 
+	// Извлекаем с конца, чтобы индексы не сбивались
 	std::vector<std::unique_ptr<IShape>> taken;
-	for (auto it = m_originalIndices.rbegin(); it != m_originalIndices.rend(); ++it)
+	for (auto it = indices.rbegin(); it != indices.rend(); ++it)
 	{
 		taken.push_back(std::move(m_shapes[*it]));
 		m_shapes.erase(m_shapes.begin() + *it);
@@ -50,29 +52,5 @@ void CGroupCommand::Execute()
 		composite->Add(std::move(shape));
 	}
 
-	m_compositeIndex = m_shapes.size();
 	m_shapes.push_back(std::move(composite));
-}
-
-void CGroupCommand::Undo()
-{
-	if (m_compositeIndex >= m_shapes.size() || !m_shapes[m_compositeIndex])
-	{
-		return;
-	}
-
-	auto* composite = dynamic_cast<CCompositeShape*>(m_shapes[m_compositeIndex].get());
-	if (!composite)
-	{
-		return;
-	}
-
-	auto children = composite->ReleaseChildren();
-	m_shapes.erase(m_shapes.begin() + m_compositeIndex);
-
-	for (size_t i = 0; i < m_originalIndices.size() && i < children.size(); ++i)
-	{
-		size_t idx = std::min(m_originalIndices[i], m_shapes.size());
-		m_shapes.insert(m_shapes.begin() + idx, std::move(children[i]));
-	}
 }

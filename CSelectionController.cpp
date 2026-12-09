@@ -2,7 +2,7 @@
 #include "CGroupCommand.h"
 #include "CUngroupCommand.h"
 
-CSelectionController::CSelectionController(CShapeController& shapeController, CCommandHistory& history)
+CSelectionController::CSelectionController(CShapeController& shapeController, CMementoHistory& history)
 	: m_shapeController(shapeController)
 	, m_history(history)
 {
@@ -117,20 +117,22 @@ void CSelectionController::ClearSelection()
 
 void CSelectionController::GroupSelected()
 {
+	RemoveInvalidSelection();
+
 	if (m_selectedShapes.size() < MIN_SHAPES_FOR_GROUP)
 	{
 		return;
 	}
 
-	RemoveInvalidSelection();
+	auto& shapes = m_shapeController.GetShapes();
 
-	auto cmd = std::make_unique<CGroupCommand>(m_shapeController.GetShapes(), m_selectedShapes);
-	m_history.ExecuteCommand(std::move(cmd));
-	CleanupNullShapes();
+	auto cmd = std::make_unique<CGroupCommand>(shapes, m_selectedShapes);
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
+	cmd->Execute();
 
 	m_selectedShapes.clear();
-	auto& shapes = m_shapeController.GetShapes();
-	if (!shapes.empty())
+
+	if (!shapes.empty() && dynamic_cast<CCompositeShape*>(shapes.back().get()))
 	{
 		m_selectedShapes.push_back(shapes.back().get());
 	}
@@ -170,10 +172,14 @@ void CSelectionController::UngroupSelected()
 	}
 
 	if (!found)
+	{
 		return;
+	}
 
 	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
-	m_history.ExecuteCommand(std::move(cmd));
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
+	cmd->Execute();
+	m_selectedShapes.clear();
 
 	m_selectedShapes.clear();
 }

@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "d:\\labs\\ood\\ood\\cshapesmemento.cpp",
+        "ProvidedModule": "",
+        "Includes": [
+            "d:\\labs\\ood\\ood\\cshapesmemento.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

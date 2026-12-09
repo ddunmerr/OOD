@@ -129,9 +129,6 @@
     <ClCompile Include="CAddShapeState.cpp">
       <Filter>Исходные файлы\Toolbar</Filter>
     </ClCompile>
-    <ClCompile Include="CCommandHistory.cpp">
-      <Filter>Исходные файлы\Command</Filter>
-    </ClCompile>
     <ClCompile Include="CFillColorVisitor.cpp">
       <Filter>Исходные файлы\Visitor</Filter>
     </ClCompile>
@@ -141,16 +138,16 @@
     <ClCompile Include="CThicknessVisitor.cpp">
       <Filter>Исходные файлы\Visitor</Filter>
     </ClCompile>
-    <ClCompile Include="CDragCommand.cpp">
-      <Filter>Исходные файлы\Command</Filter>
-    </ClCompile>
     <ClCompile Include="CGroupCommand.cpp">
       <Filter>Исходные файлы\Command</Filter>
     </ClCompile>
     <ClCompile Include="CUngroupCommand.cpp">
       <Filter>Исходные файлы\Command</Filter>
     </ClCompile>
-    <ClCompile Include="CShapeMemento.cpp">
+    <ClCompile Include="CShapesMemento.cpp">
+      <Filter>Исходные файлы\Memento</Filter>
+    </ClCompile>
+    <ClCompile Include="CMementoHistory.cpp">
       <Filter>Исходные файлы\Memento</Filter>
     </ClCompile>
   </ItemGroup>
@@ -236,18 +233,6 @@
     <ClInclude Include="CAddShapeState.h">
       <Filter>Файлы заголовков\Toolbar</Filter>
     </ClInclude>
-    <ClInclude Include="CShapeMemento.h">
-      <Filter>Файлы заголовков\Memento</Filter>
-    </ClInclude>
-    <ClInclude Include="IMemento.h">
-      <Filter>Файлы заголовков\Memento</Filter>
-    </ClInclude>
-    <ClInclude Include="CCompositeMemento.h">
-      <Filter>Файлы заголовков\Memento</Filter>
-    </ClInclude>
-    <ClInclude Include="CCommandHistory.h">
-      <Filter>Файлы заголовков\Command</Filter>
-    </ClInclude>
     <ClInclude Include="IShapeVisitor.h">
       <Filter>Файлы заголовков\Visitor</Filter>
     </ClInclude>
@@ -260,14 +245,17 @@
     <ClInclude Include="CThicknessVisitor.h">
       <Filter>Файлы заголовков\Visitor</Filter>
     </ClInclude>
-    <ClInclude Include="CDragCommand.h">
-      <Filter>Файлы заголовков\Command</Filter>
-    </ClInclude>
     <ClInclude Include="CGroupCommand.h">
       <Filter>Файлы заголовков\Command</Filter>
     </ClInclude>
     <ClInclude Include="CUngroupCommand.h">
       <Filter>Файлы заголовков\Command</Filter>
+    </ClInclude>
+    <ClInclude Include="CMementoHistory.h">
+      <Filter>Файлы заголовков\Memento</Filter>
+    </ClInclude>
+    <ClInclude Include="CShapesMemento.h">
+      <Filter>Файлы заголовков\Memento</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

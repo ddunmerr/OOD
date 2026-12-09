@@ -1,9 +1,9 @@
 #include "CFillState.h"
-#include "CCommandHistory.h"
+#include "CMementoHistory.h"
 #include "CModifyShapesCommand.h"
 #include "CSelectionController.h"
 
-CFillState::CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness, CCommandHistory& history)
+CFillState::CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness, CMementoHistory& history)
 	: m_getOutlineColor(std::move(getOutline))
 	, m_getFillColor(std::move(getFill))
 	, m_getThickness(std::move(getThickness))
@@ -31,7 +31,8 @@ bool CFillState::HandleEvent(const sf::Event& event, CSelectionController& selec
 						shape->Accept(fillVisitor);
 						shape->Accept(thicknessVisitor);
 					});
-				m_history.ExecuteCommand(std::move(cmd));
+				m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
+				cmd->Execute();
 				return true;
 			}
 		}

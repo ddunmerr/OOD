@@ -58,28 +58,12 @@ void CCircle::SetOutlineColor(uint32_t color) { m_outlineColor = color; }
 void CCircle::SetFillColor(uint32_t color) { m_fillColor = color; }
 void CCircle::SetOutlineThickness(double thickness) { m_outlineThickness = thickness; }
 
-std::unique_ptr<IMemento> CCircle::CreateMemento() const
+std::unique_ptr<IShape> CCircle::CreateCopy() const
 {
-	return std::make_unique<CShapeMemento>(
-		m_center.GetX(), m_center.GetY(),
-		m_outlineColor, m_fillColor, m_outlineThickness);
-}
-
-void CCircle::RestoreFromMemento(const IMemento& memento)
-{
-	const auto* shapeMemento = dynamic_cast<const CShapeMemento*>(&memento);
-	if (!shapeMemento)
-	{
-		return;
-	}
-
-	double dx = shapeMemento->GetX() - m_center.GetX();
-	double dy = shapeMemento->GetY() - m_center.GetY();
-	Move(dx, dy);
-
-	m_outlineColor = shapeMemento->GetOutlineColor();
-	m_fillColor = shapeMemento->GetFillColor();
-	m_outlineThickness = shapeMemento->GetOutlineThickness();
+	auto copy = std::make_unique<CCircle>(
+		m_center, m_radius, m_outlineColor, m_fillColor);
+	copy->SetOutlineThickness(m_outlineThickness);
+	return copy;
 }
 
 void CCircle::Accept(IShapeVisitor& visitor)

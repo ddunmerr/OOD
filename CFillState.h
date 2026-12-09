@@ -1,5 +1,5 @@
 #pragma once
-#include "CCommandHistory.h"
+#include "CMementoHistory.h"
 #include "CFillColorVisitor.h"
 #include "CModifyShapesCommand.h"
 #include "COutlineColorVisitor.h"
@@ -13,12 +13,12 @@ public:
 	using ColorGetter = std::function<uint32_t()>;
 	using ThicknessGetter = std::function<double()>;
 
-	CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness, CCommandHistory& history);
+	CFillState(ColorGetter getOutline, ColorGetter getFill, ThicknessGetter getThickness, CMementoHistory& history);
 	bool HandleEvent(const sf::Event& event, CSelectionController& selection) override;
 
 private:
 	ColorGetter m_getOutlineColor;
 	ColorGetter m_getFillColor;
 	ThicknessGetter m_getThickness;
-	CCommandHistory& m_history;
+	CMementoHistory& m_history;
 };

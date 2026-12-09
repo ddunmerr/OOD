@@ -1,6 +1,6 @@
 #pragma once
-#include "CCommandHistory.h"
 #include "CCompositeShape.h"
+#include "CMementoHistory.h"
 #include "CShapeController.h"
 #include "consts.h"
 #include <SFML/Window/Event.hpp>
@@ -12,7 +12,7 @@
 class CSelectionController
 {
 public:
-	explicit CSelectionController(CShapeController& shapeController, CCommandHistory& history);
+	explicit CSelectionController(CShapeController& shapeController, CMementoHistory& history);
 
 	void HandleEvent(const sf::Event& event);
 	void DrawSelection(ICanvas& canvas) const;
@@ -25,16 +25,16 @@ public:
 
 	void RemoveInvalidSelection();
 	void CleanupNullShapes();
+	void ClearSelection();
 
 private:
 	CShapeController& m_shapeController;
-	CCommandHistory& m_history;
+	CMementoHistory& m_history;
 	std::vector<IShape*> m_selectedShapes;
 
 	void HandleMouseButtonPressed(const sf::Event::MouseButtonPressed& event);
 	void HandleKeyPressed(const sf::Event::KeyPressed& event);
 
-	void ClearSelection();
 	void GroupSelected();
 	void UngroupSelected();
 };
