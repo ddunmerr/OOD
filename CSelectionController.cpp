@@ -158,23 +158,17 @@ void CSelectionController::UngroupSelected()
 	}
 
 	auto& shapes = m_shapeController.GetShapes();
-	size_t index = 0;
-	bool found = false;
+	auto it = std::find_if(shapes.begin(), shapes.end(),
+		[composite](const auto& shapePtr) {
+			return shapePtr.get() == composite;
+		});
 
-	for (const auto& shapePtr : shapes)
-	{
-		if (shapePtr.get() == composite)
-		{
-			found = true;
-			break;
-		}
-		++index;
-	}
-
-	if (!found)
+	if (it == shapes.end())
 	{
 		return;
 	}
+
+	size_t index = std::distance(shapes.begin(), it);
 
 	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
 	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
