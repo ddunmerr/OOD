@@ -12,7 +12,7 @@ CShapesMemento::CShapesMemento(const std::vector<std::unique_ptr<IShape>>& shape
 	}
 }
 
-std::vector<std::unique_ptr<IShape>> CShapesMemento::CopyShapes() const
+std::vector<std::unique_ptr<IShape>> CShapesMemento::ExtractShapes() const
 {
 	std::vector<std::unique_ptr<IShape>> copy;
 	copy.reserve(m_shapes.size());

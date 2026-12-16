@@ -190,7 +190,9 @@ void CSelectionController::RemoveInvalidSelection()
 		std::remove_if(m_selectedShapes.begin(), m_selectedShapes.end(),
 			[&shapes](IShape* s) {
 				if (!s)
+				{
 					return true;
+				}
 				return std::find_if(shapes.begin(), shapes.end(),
 						   [s](const std::unique_ptr<IShape>& up) {
 							   return up.get() == s;

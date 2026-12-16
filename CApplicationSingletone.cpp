@@ -52,7 +52,7 @@ void CApplicationSingletone::ProcessEvents()
 			{
 				if (auto memento = m_history->Undo())
 				{
-					m_controller->GetShapes() = memento->CopyShapes();
+					m_controller->GetShapes() = memento->ExtractShapes();
 					m_selectionController->ClearSelection();
 				}
 				continue;

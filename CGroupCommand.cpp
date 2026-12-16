@@ -37,7 +37,6 @@ void CGroupCommand::Execute()
 		return;
 	}
 
-	// Извлекаем с конца, чтобы индексы не сбивались
 	std::vector<std::unique_ptr<IShape>> taken;
 	for (auto it = indices.rbegin(); it != indices.rend(); ++it)
 	{
