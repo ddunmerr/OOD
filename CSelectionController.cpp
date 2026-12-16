@@ -127,8 +127,8 @@ void CSelectionController::GroupSelected()
 	auto& shapes = m_shapeController.GetShapes();
 
 	auto cmd = std::make_unique<CGroupCommand>(shapes, m_selectedShapes);
-	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
 	cmd->Execute();
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
 
 	m_selectedShapes.clear();
 
@@ -171,10 +171,8 @@ void CSelectionController::UngroupSelected()
 	size_t index = std::distance(shapes.begin(), it);
 
 	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
-	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
 	cmd->Execute();
-	m_selectedShapes.clear();
-
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
 	m_selectedShapes.clear();
 }
 

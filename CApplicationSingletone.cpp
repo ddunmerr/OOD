@@ -28,6 +28,8 @@ void CApplicationSingletone::Run(const std::string& inputFile)
 	m_selectionController = std::make_unique<CSelectionController>(*m_controller, *m_history);
 	m_toolbar = std::make_unique<CToolbar>(*m_controller, *m_selectionController, *m_canvas, *m_history);
 
+	m_history->SaveState(std::make_unique<CShapesMemento>(m_controller->GetShapes()));
+
 	while (m_window.isOpen())
 	{
 		ProcessEvents();
@@ -47,10 +49,26 @@ void CApplicationSingletone::ProcessEvents()
 
 		if (auto* kp = event->getIf<sf::Event::KeyPressed>())
 		{
-			bool ctrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
+			bool ctrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl)
+				|| sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RControl);
+
 			if (ctrl && kp->code == sf::Keyboard::Key::Z)
 			{
-				if (auto memento = m_history->Undo())
+				bool shift = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift)
+					|| sf::Keyboard::isKeyPressed(sf::Keyboard::Key::RShift);
+
+				std::unique_ptr<CShapesMemento> memento;
+
+				if (shift)
+				{
+					memento = m_history->Redo();
+				}
+				else
+				{
+					memento = m_history->Undo();
+				}
+
+				if (memento)
 				{
 					m_controller->GetShapes() = memento->ExtractShapes();
 					m_selectionController->ClearSelection();

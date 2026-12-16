@@ -20,8 +20,8 @@ bool CAddShapeState::HandleEvent(const sf::Event& event, CSelectionController& s
 			if (shape)
 			{
 				auto cmd = std::make_unique<CAddShapeCommand>(selection.GetShapes(), std::move(shape));
-				m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
 				cmd->Execute();
+				m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
 				return true;
 			}
 		}

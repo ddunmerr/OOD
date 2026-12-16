@@ -21,7 +21,6 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 			static_cast<float>(mp->position.y) };
 		m_startMousePos = m_lastMousePos;
 
-		m_pendingSnapshot = std::make_unique<CShapesMemento>(selection.GetShapes());
 		return true;
 	}
 
@@ -54,10 +53,9 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 
 		if (std::abs(totalDx) > 0.01f || std::abs(totalDy) > 0.01f)
 		{
-			m_history.SaveState(std::move(m_pendingSnapshot));
+			m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
 		}
 
-		m_pendingSnapshot.reset();
 		return true;
 	}
 

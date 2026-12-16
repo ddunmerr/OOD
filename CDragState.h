@@ -18,6 +18,4 @@ private:
 	bool m_isDragging = false;
 	sf::Vector2f m_lastMousePos;
 	sf::Vector2f m_startMousePos;
-
-	std::unique_ptr<CShapesMemento> m_pendingSnapshot;
 };

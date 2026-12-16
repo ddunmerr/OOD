@@ -31,8 +31,8 @@ bool CFillState::HandleEvent(const sf::Event& event, CSelectionController& selec
 						shape->Accept(fillVisitor);
 						shape->Accept(thicknessVisitor);
 					});
-				m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
 				cmd->Execute();
+				m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
 				return true;
 			}
 		}
