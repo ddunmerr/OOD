@@ -27,6 +27,9 @@ public:
 	void CleanupNullShapes();
 	void ClearSelection();
 
+	std::vector<size_t> GetSelectedIndices() const;
+	void SelectByIndices(const std::vector<size_t>& indices);
+
 private:
 	CShapeController& m_shapeController;
 	CMementoHistory& m_history;

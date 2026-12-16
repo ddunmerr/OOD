@@ -10,6 +10,8 @@ public:
 	std::unique_ptr<CShapesMemento> Undo();
 	std::unique_ptr<CShapesMemento> Redo();
 
+	void UpdateSelection(const std::vector<size_t>& indices);
+
 private:
 	std::vector<std::unique_ptr<CShapesMemento>> m_history;
 	size_t m_currentIndex = 0;

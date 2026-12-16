@@ -1,6 +1,8 @@
 #include "CShapesMemento.h"
 
-CShapesMemento::CShapesMemento(const std::vector<std::unique_ptr<IShape>>& shapes)
+CShapesMemento::CShapesMemento(const std::vector<std::unique_ptr<IShape>>& shapes,
+	std::vector<size_t> selectedIndices)
+	: m_selectedIndices(std::move(selectedIndices))
 {
 	m_shapes.reserve(shapes.size());
 	for (const auto& shape : shapes)
@@ -24,4 +26,14 @@ std::vector<std::unique_ptr<IShape>> CShapesMemento::ExtractShapes() const
 		}
 	}
 	return copy;
+}
+
+const std::vector<size_t>& CShapesMemento::GetSelectedIndices() const
+{
+	return m_selectedIndices;
+}
+
+void CShapesMemento::SetSelectedIndices(std::vector<size_t> indices)
+{
+	m_selectedIndices = std::move(indices);
 }

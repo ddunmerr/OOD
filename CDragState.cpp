@@ -53,7 +53,8 @@ bool CDragState::HandleEvent(const sf::Event& event, CSelectionController& selec
 
 		if (std::abs(totalDx) > 0.01f || std::abs(totalDy) > 0.01f)
 		{
-			m_history.SaveState(std::make_unique<CShapesMemento>(selection.GetShapes()));
+			m_history.SaveState(std::make_unique<CShapesMemento>(
+				selection.GetShapes(), selection.GetSelectedIndices()));
 		}
 
 		return true;

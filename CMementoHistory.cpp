@@ -22,8 +22,10 @@ std::unique_ptr<CShapesMemento> CMementoHistory::Undo()
 	{
 		return nullptr;
 	}
-	m_currentIndex--;
-	auto memento = std::make_unique<CShapesMemento>(m_history[m_currentIndex]->ExtractShapes());
+	--m_currentIndex;
+	auto memento = std::make_unique<CShapesMemento>(
+		m_history[m_currentIndex]->ExtractShapes(),
+		m_history[m_currentIndex]->GetSelectedIndices());
 	return memento;
 }
 
@@ -35,5 +37,17 @@ std::unique_ptr<CShapesMemento> CMementoHistory::Redo()
 	}
 
 	++m_currentIndex;
-	return std::make_unique<CShapesMemento>(m_history[m_currentIndex]->ExtractShapes());
+	auto memento = std::make_unique<CShapesMemento>(
+		m_history[m_currentIndex]->ExtractShapes(),
+		m_history[m_currentIndex]->GetSelectedIndices());
+
+	return memento;
+}
+
+void CMementoHistory::UpdateSelection(const std::vector<size_t>& indices)
+{
+	if (m_currentIndex < m_history.size())
+	{
+		m_history[m_currentIndex]->SetSelectedIndices(indices);
+	}
 }

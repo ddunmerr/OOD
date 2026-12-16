@@ -108,11 +108,13 @@ void CSelectionController::SelectShapeAt(CPoint point, bool shiftPressed)
 	{
 		m_selectedShapes.push_back(hit);
 	}
+	m_history.UpdateSelection(GetSelectedIndices());
 }
 
 void CSelectionController::ClearSelection()
 {
 	m_selectedShapes.clear();
+	m_history.UpdateSelection(GetSelectedIndices());
 }
 
 void CSelectionController::GroupSelected()
@@ -128,7 +130,7 @@ void CSelectionController::GroupSelected()
 
 	auto cmd = std::make_unique<CGroupCommand>(shapes, m_selectedShapes);
 	cmd->Execute();
-	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes, GetSelectedIndices()));
 
 	m_selectedShapes.clear();
 
@@ -136,6 +138,8 @@ void CSelectionController::GroupSelected()
 	{
 		m_selectedShapes.push_back(shapes.back().get());
 	}
+
+	m_history.UpdateSelection(GetSelectedIndices());
 }
 
 void CSelectionController::UngroupSelected()
@@ -149,7 +153,9 @@ void CSelectionController::UngroupSelected()
 
 	IShape* selected = m_selectedShapes.front();
 	if (!selected)
+	{
 		return;
+	}
 
 	auto* composite = dynamic_cast<CCompositeShape*>(selected);
 	if (composite == nullptr)
@@ -169,11 +175,23 @@ void CSelectionController::UngroupSelected()
 	}
 
 	size_t index = std::distance(shapes.begin(), it);
+	size_t childCount = composite->GetChildren().size();
 
 	auto cmd = std::make_unique<CUngroupCommand>(shapes, index);
 	cmd->Execute();
-	m_history.SaveState(std::make_unique<CShapesMemento>(shapes));
+	m_history.SaveState(std::make_unique<CShapesMemento>(shapes, GetSelectedIndices()));
+
 	m_selectedShapes.clear();
+
+	for (size_t i = 0; i < childCount && index + i < shapes.size(); ++i)
+	{
+		if (shapes[index + i])
+		{
+			m_selectedShapes.push_back(shapes[index + i].get());
+		}
+	}
+
+	m_history.UpdateSelection(GetSelectedIndices());
 }
 
 std::vector<std::unique_ptr<IShape>>& CSelectionController::GetShapes()
@@ -207,4 +225,38 @@ void CSelectionController::CleanupNullShapes()
 		std::remove_if(shapes.begin(), shapes.end(),
 			[](const std::unique_ptr<IShape>& ptr) { return !ptr; }),
 		shapes.end());
+}
+
+std::vector<size_t> CSelectionController::GetSelectedIndices() const
+{
+	const auto& shapes = m_shapeController.GetShapes();
+	std::vector<size_t> indices;
+
+	for (IShape* selected : m_selectedShapes)
+	{
+		for (size_t i = 0; i < shapes.size(); ++i)
+		{
+			if (shapes[i].get() == selected)
+			{
+				indices.push_back(i);
+				break;
+			}
+		}
+	}
+
+	return indices;
+}
+
+void CSelectionController::SelectByIndices(const std::vector<size_t>& indices)
+{
+	const auto& shapes = m_shapeController.GetShapes();
+	m_selectedShapes.clear();
+
+	for (size_t i : indices)
+	{
+		if (i < shapes.size() && shapes[i])
+		{
+			m_selectedShapes.push_back(shapes[i].get());
+		}
+	}
 }
