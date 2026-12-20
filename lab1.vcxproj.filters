@@ -67,6 +67,24 @@
     <Filter Include="Исходные файлы\Memento">
       <UniqueIdentifier>{0c42d886-3082-433b-8fd7-8a2e88108691}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\SavingStrategy">
+      <UniqueIdentifier>{1144ebc7-a9ce-4c5b-8cac-60470dca8a83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\LoadingTemplateMethod">
+      <UniqueIdentifier>{a5ecf118-af8c-4b96-8b4e-0ed26b079cdc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\ShapeBuilder">
+      <UniqueIdentifier>{ede91c09-51a1-4989-86d3-c1c62704e8af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\ShapeBuilder">
+      <UniqueIdentifier>{88192195-2056-4566-b320-1a5aef2d0eb3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\LoadingTemplateMethod">
+      <UniqueIdentifier>{d944d960-1739-4a33-b4a8-99104e5244c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\SavingStrategy">
+      <UniqueIdentifier>{9e07c5d6-3485-49c8-862f-ff6d49fd9a5e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="lab1.cpp">
@@ -149,6 +167,27 @@
     </ClCompile>
     <ClCompile Include="CMementoHistory.cpp">
       <Filter>Исходные файлы\Memento</Filter>
+    </ClCompile>
+    <ClCompile Include="CTextShapeSavingStrategy.cpp">
+      <Filter>Исходные файлы\SavingStrategy</Filter>
+    </ClCompile>
+    <ClCompile Include="CBinaryShapeSavingStrategy.cpp">
+      <Filter>Исходные файлы\SavingStrategy</Filter>
+    </ClCompile>
+    <ClCompile Include="CShapeSavingContext.cpp">
+      <Filter>Исходные файлы\SavingStrategy</Filter>
+    </ClCompile>
+    <ClCompile Include="CTextShapeLoadingTemplateMethod.cpp">
+      <Filter>Исходные файлы\LoadingTemplateMethod</Filter>
+    </ClCompile>
+    <ClCompile Include="CBinaryShapeLoadingTemplateMethod.cpp">
+      <Filter>Исходные файлы\LoadingTemplateMethod</Filter>
+    </ClCompile>
+    <ClCompile Include="CShapeSceneBuilder.cpp">
+      <Filter>Исходные файлы\ShapeBuilder</Filter>
+    </ClCompile>
+    <ClCompile Include="CShapeLoadingTemplateMethod.cpp">
+      <Filter>Исходные файлы\LoadingTemplateMethod</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -256,6 +295,33 @@
     </ClInclude>
     <ClInclude Include="CShapesMemento.h">
       <Filter>Файлы заголовков\Memento</Filter>
+    </ClInclude>
+    <ClInclude Include="IShapeSavingStrategy.h">
+      <Filter>Файлы заголовков\SavingStrategy</Filter>
+    </ClInclude>
+    <ClInclude Include="CTextShapeSavingStrategy.h">
+      <Filter>Файлы заголовков\SavingStrategy</Filter>
+    </ClInclude>
+    <ClInclude Include="CBinaryShapeSavingStrategy.h">
+      <Filter>Файлы заголовков\SavingStrategy</Filter>
+    </ClInclude>
+    <ClInclude Include="CShapeSavingContext.h">
+      <Filter>Файлы заголовков\SavingStrategy</Filter>
+    </ClInclude>
+    <ClInclude Include="CShapeLoadingTemplateMethod.h">
+      <Filter>Файлы заголовков\LoadingTemplateMethod</Filter>
+    </ClInclude>
+    <ClInclude Include="CTextShapeLoadingTemplateMethod.h">
+      <Filter>Файлы заголовков\LoadingTemplateMethod</Filter>
+    </ClInclude>
+    <ClInclude Include="CBinaryShapeLoadingTemplateMethod.h">
+      <Filter>Файлы заголовков\LoadingTemplateMethod</Filter>
+    </ClInclude>
+    <ClInclude Include="IShapeBuildingBuilder.h">
+      <Filter>Файлы заголовков\ShapeBuilder</Filter>
+    </ClInclude>
+    <ClInclude Include="CShapeSceneBuilder.h">
+      <Filter>Файлы заголовков\ShapeBuilder</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -48,6 +48,11 @@ uint32_t CTriangle::GetFillColor() const
 	return m_fillColor;
 }
 
+double CTriangle::GetOutlineThickness() const
+{
+	return m_outlineThickness;
+}
+
 void CTriangle::Draw(ICanvas& canvas) const
 {
 	canvas.FillPolygon({ m_vertex1, m_vertex2, m_vertex3 }, m_fillColor);

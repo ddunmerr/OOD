@@ -1,6 +1,8 @@
 D:\Labs\OOD\OOD\CAddShapeCommand.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CAddShapeCommand.obj
 D:\Labs\OOD\OOD\CAddShapeState.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CAddShapeState.obj
 D:\Labs\OOD\OOD\CApplicationSingletone.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CApplicationSingletone.obj
+D:\Labs\OOD\OOD\CBinaryShapeLoadingTemplateMethod.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CBinaryShapeLoadingTemplateMethod.obj
+D:\Labs\OOD\OOD\CBinaryShapeSavingStrategy.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CBinaryShapeSavingStrategy.obj
 D:\Labs\OOD\OOD\CButton.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CButton.obj
 D:\Labs\OOD\OOD\CCanvasAdapter.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CCanvasAdapter.obj
 D:\Labs\OOD\OOD\CCircle.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CCircle.obj
@@ -17,8 +19,13 @@ D:\Labs\OOD\OOD\CRectangle.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CRectangle.obj
 D:\Labs\OOD\OOD\CSelectionController.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CSelectionController.obj
 D:\Labs\OOD\OOD\CShapeController.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeController.obj
 D:\Labs\OOD\OOD\CShapeDrawer.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeDrawer.obj
+D:\Labs\OOD\OOD\CShapeLoadingTemplateMethod.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeLoadingTemplateMethod.obj
+D:\Labs\OOD\OOD\CShapeSavingContext.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeSavingContext.obj
+D:\Labs\OOD\OOD\CShapeSceneBuilder.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeSceneBuilder.obj
 D:\Labs\OOD\OOD\CShapesMemento.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapesMemento.obj
 D:\Labs\OOD\OOD\CShapeParser.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CShapeParser.obj
+D:\Labs\OOD\OOD\CTextShapeLoadingTemplateMethod.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CTextShapeLoadingTemplateMethod.obj
+D:\Labs\OOD\OOD\CTextShapeSavingStrategy.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CTextShapeSavingStrategy.obj
 D:\Labs\OOD\OOD\CThicknessVisitor.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CThicknessVisitor.obj
 D:\Labs\OOD\OOD\CToolbar.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CToolbar.obj
 D:\Labs\OOD\OOD\CTriangle.cpp;D:\Labs\OOD\OOD\lab1\x64\Debug\CTriangle.obj

@@ -66,6 +66,64 @@ void CApplicationSingletone::ProcessEvents()
 				}
 				continue;
 			}
+
+			if (ctrl && kp->code == sf::Keyboard::Key::S)
+			{
+				// Ctrl+S — сохранение в текст
+				CShapeSavingContext context;
+				context.SetStrategy(std::make_unique<CTextShapeSavingStrategy>());
+				context.SaveToFile("scene.txt", m_controller->GetShapes());
+				continue;
+			}
+
+			if (ctrl && kp->code == sf::Keyboard::Key::B)
+			{
+				// Ctrl+B — сохранение в бинарь
+				CShapeSavingContext context;
+				context.SetStrategy(std::make_unique<CBinaryShapeSavingStrategy>());
+				context.SaveToFile("scene.bin", m_controller->GetShapes());
+				continue;
+			}
+
+			if (ctrl && kp->code == sf::Keyboard::Key::O)
+			{
+				// Ctrl+O — загрузка из текста
+				std::ifstream file("scene.txt");
+				if (file.is_open())
+				{
+					CShapeSceneBuilder builder;
+					CTextShapeLoadingTemplateMethod loader;
+					loader.Load(file, builder);
+
+					m_controller->GetShapes() = builder.Build();
+					m_selectionController->ClearSelection();
+
+					m_history->SaveState(std::make_unique<CShapesMemento>(
+						m_controller->GetShapes(), std::vector<size_t>{}));
+				}
+
+				continue;
+			}
+
+			if (ctrl && kp->code == sf::Keyboard::Key::L)
+			{
+				// Ctrl+L — загрузка из бинаря
+				std::ifstream file("scene.bin", std::ios::binary);
+				if (file.is_open())
+				{
+					CShapeSceneBuilder builder;
+					CBinaryShapeLoadingTemplateMethod loader;
+					loader.Load(file, builder);
+
+					m_controller->GetShapes() = builder.Build();
+					m_selectionController->ClearSelection();
+
+					m_history->SaveState(std::make_unique<CShapesMemento>(
+						m_controller->GetShapes(), std::vector<size_t>{}));
+				}
+
+				continue;
+			}
 		}
 
 		m_selectionController->HandleEvent(*event);

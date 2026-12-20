@@ -146,6 +146,8 @@
     <ClCompile Include="CAddShapeCommand.cpp" />
     <ClCompile Include="CAddShapeState.cpp" />
     <ClCompile Include="CApplicationSingletone.cpp" />
+    <ClCompile Include="CBinaryShapeLoadingTemplateMethod.cpp" />
+    <ClCompile Include="CBinaryShapeSavingStrategy.cpp" />
     <ClCompile Include="CButton.cpp" />
     <ClCompile Include="CCanvasAdapter.cpp" />
     <ClCompile Include="CCircle.cpp" />
@@ -162,8 +164,13 @@
     <ClCompile Include="CSelectionController.cpp" />
     <ClCompile Include="CShapeController.cpp" />
     <ClCompile Include="CShapeDrawer.cpp" />
+    <ClCompile Include="CShapeLoadingTemplateMethod.cpp" />
+    <ClCompile Include="CShapeSavingContext.cpp" />
+    <ClCompile Include="CShapeSceneBuilder.cpp" />
     <ClCompile Include="CShapesMemento.cpp" />
     <ClCompile Include="CShapeParser.cpp" />
+    <ClCompile Include="CTextShapeLoadingTemplateMethod.cpp" />
+    <ClCompile Include="CTextShapeSavingStrategy.cpp" />
     <ClCompile Include="CThicknessVisitor.cpp" />
     <ClCompile Include="CToolbar.cpp" />
     <ClCompile Include="CTriangle.cpp" />
@@ -175,6 +182,8 @@
     <ClInclude Include="CAddShapeCommand.h" />
     <ClInclude Include="CAddShapeState.h" />
     <ClInclude Include="CApplicationSingletone.h" />
+    <ClInclude Include="CBinaryShapeLoadingTemplateMethod.h" />
+    <ClInclude Include="CBinaryShapeSavingStrategy.h" />
     <ClInclude Include="CButton.h" />
     <ClInclude Include="CCanvasAdapter.h" />
     <ClInclude Include="CCircle.h" />
@@ -192,8 +201,13 @@
     <ClInclude Include="CSelectionController.h" />
     <ClInclude Include="CShapeController.h" />
     <ClInclude Include="CShapeDrawer.h" />
+    <ClInclude Include="CShapeLoadingTemplateMethod.h" />
     <ClInclude Include="CShapeParser.h" />
+    <ClInclude Include="CShapeSavingContext.h" />
+    <ClInclude Include="CShapeSceneBuilder.h" />
     <ClInclude Include="CShapesMemento.h" />
+    <ClInclude Include="CTextShapeLoadingTemplateMethod.h" />
+    <ClInclude Include="CTextShapeSavingStrategy.h" />
     <ClInclude Include="CThicknessVisitor.h" />
     <ClInclude Include="CToolbar.h" />
     <ClInclude Include="CTriangle.h" />
@@ -202,6 +216,8 @@
     <ClInclude Include="ICanvasDrawable.h" />
     <ClInclude Include="ICommand.h" />
     <ClInclude Include="IShape.h" />
+    <ClInclude Include="IShapeBuildingBuilder.h" />
+    <ClInclude Include="IShapeSavingStrategy.h" />
     <ClInclude Include="IShapeVisitor.h" />
     <ClInclude Include="ISolidShape.h" />
     <ClInclude Include="IToolState.h" />

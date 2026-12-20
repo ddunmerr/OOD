@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "lab1\\x64\\Debug\\CBinaryShapeLoadingTemplateMethod.obj",
+            "outputs": [
+                "lab1\\x64\\Debug\\CBinaryShapeLoadingTemplateMethod.cpp.obj.dt.module.json",
+                "lab1\\x64\\Debug\\CBinaryShapeLoadingTemplateMethod.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

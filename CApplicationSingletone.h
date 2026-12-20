@@ -1,9 +1,16 @@
 #pragma once
+#include "CBinaryShapeLoadingTemplateMethod.h"
+#include "CBinaryShapeSavingStrategy.h"
 #include "CCanvasAdapter.h"
 #include "CMementoHistory.h"
 #include "CSelectionController.h"
 #include "CShapeController.h"
 #include "CShapeDrawer.h"
+#include "CShapeLoadingTemplateMethod.h"
+#include "CShapeSavingContext.h"
+#include "CShapeSceneBuilder.h"
+#include "CTextShapeLoadingTemplateMethod.h"
+#include "CTextShapeSavingStrategy.h"
 #include "CToolbar.h"
 #include "IShape.h"
 #include "consts.h"
@@ -14,6 +21,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+
 class CApplicationSingletone
 {
 public:

@@ -17,6 +17,7 @@ public:
 	std::string ToString() const override;
 	uint32_t GetOutlineColor() const override;
 	uint32_t GetFillColor() const override;
+	double GetOutlineThickness() const;
 
 	CPoint GetLeftTop() const;
 	CPoint GetRightBottom() const;

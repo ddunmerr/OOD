@@ -53,6 +53,10 @@ void CRectangle::Move(double dx, double dy)
 uint32_t CRectangle::GetOutlineColor() const { return m_outlineColor; }
 uint32_t CRectangle::GetFillColor() const { return m_fillColor; }
 CPoint CRectangle::GetLeftTop() const { return m_leftTop; }
+double CRectangle::GetOutlineThickness() const
+{
+	return m_outlineThickness;
+}
 
 CPoint CRectangle::GetRightBottom() const
 {
