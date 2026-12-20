@@ -10,7 +10,10 @@ public:
 
 private:
 	size_t m_shapeCount = 0;
-	uint32_t m_version = 0;
 
-	void WriteShape(std::ostream& out, const IShape& shape);
+	template <typename T>
+	bool ReadBinary(std::istream& in, T& value);
+
+	bool ReadPoint(std::istream& in, CPoint& point);
 };
+

@@ -16,6 +16,4 @@ void CShapeLoadingTemplateMethod::Load(std::istream& in, IShapeBuildingBuilder& 
 			builder.AddShape(std::move(shape));
 		}
 	}
-
-	Finalize();
 }

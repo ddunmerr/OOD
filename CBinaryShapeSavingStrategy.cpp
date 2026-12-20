@@ -5,35 +5,15 @@
 #include "CTriangle.h"
 #include <cstdint>
 
-namespace
-{
-constexpr uint32_t MAGIC = 0x5343454E; // "SCEN"
-constexpr uint32_t VERSION = 1;
-
-constexpr uint8_t TYPE_TRIANGLE = 0;
-constexpr uint8_t TYPE_RECTANGLE = 1;
-constexpr uint8_t TYPE_CIRCLE = 2;
-constexpr uint8_t TYPE_COMPOSITE = 3;
-
 template <typename T>
-void WriteBinary(std::ostream& out, const T& value)
+void CBinaryShapeSavingStrategy::WriteBinary(std::ostream& out, const T& value)
 {
 	out.write(reinterpret_cast<const char*>(&value), sizeof(T));
 }
 
-void WritePoint(std::ostream& out, const CPoint& point)
-{
-	WriteBinary(out, point.GetX());
-	WriteBinary(out, point.GetY());
-}
-} // namespace
-
 void CBinaryShapeSavingStrategy::Save(std::ostream& out,
 	const std::vector<std::unique_ptr<IShape>>& shapes)
 {
-	WriteBinary(out, MAGIC);
-	WriteBinary(out, VERSION);
-
 	uint64_t count = shapes.size();
 	WriteBinary(out, count);
 
@@ -45,6 +25,12 @@ void CBinaryShapeSavingStrategy::Save(std::ostream& out,
 		}
 		WriteShape(out, *shape);
 	}
+}
+
+void CBinaryShapeSavingStrategy::WritePoint(std::ostream& out, const CPoint& point)
+{
+	WriteBinary(out, point.GetX());
+	WriteBinary(out, point.GetY());
 }
 
 void CBinaryShapeSavingStrategy::WriteShape(std::ostream& out, const IShape& shape)

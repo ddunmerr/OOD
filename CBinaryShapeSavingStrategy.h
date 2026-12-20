@@ -14,4 +14,9 @@ public:
 
 private:
 	void WriteShape(std::ostream& out, const IShape& shape);
+
+	template <typename T>
+	void WriteBinary(std::ostream& out, const T& value);
+
+	void WritePoint(std::ostream& out, const CPoint& point);
 };

@@ -3,51 +3,18 @@
 #include "CCompositeShape.h"
 #include "CRectangle.h"
 #include "CTriangle.h"
+#include "consts.h"
 #include <cstdint>
 
-namespace
-{
-constexpr uint32_t MAGIC = 0x5343454E; // "SCEN"
-constexpr uint32_t SUPPORTED_VERSION = 1;
-
-constexpr uint8_t TYPE_TRIANGLE = 0;
-constexpr uint8_t TYPE_RECTANGLE = 1;
-constexpr uint8_t TYPE_CIRCLE = 2;
-constexpr uint8_t TYPE_COMPOSITE = 3;
-
 template <typename T>
-bool ReadBinary(std::istream& in, T& value)
+bool CBinaryShapeLoadingTemplateMethod::ReadBinary(std::istream& in, T& value)
 {
 	in.read(reinterpret_cast<char*>(&value), sizeof(T));
 	return in.good();
 }
 
-bool ReadPoint(std::istream& in, CPoint& point)
-{
-	double x, y;
-	if (!ReadBinary(in, x) || !ReadBinary(in, y))
-	{
-		return false;
-	}
-	point = CPoint(x, y);
-	return true;
-}
-} // namespace
-
 bool CBinaryShapeLoadingTemplateMethod::ReadHeader(std::istream& in)
 {
-	uint32_t magic;
-	if (!ReadBinary(in, magic) || magic != MAGIC)
-	{
-		return false;
-	}
-
-	uint32_t version;
-	if (!ReadBinary(in, version) || version != SUPPORTED_VERSION)
-	{
-		return false;
-	}
-
 	uint64_t count;
 	if (!ReadBinary(in, count))
 	{
@@ -61,6 +28,17 @@ bool CBinaryShapeLoadingTemplateMethod::ReadHeader(std::istream& in)
 size_t CBinaryShapeLoadingTemplateMethod::GetShapeCount() const
 {
 	return m_shapeCount;
+}
+
+bool CBinaryShapeLoadingTemplateMethod::ReadPoint(std::istream& in, CPoint& point)
+{
+	double x, y;
+	if (!ReadBinary(in, x) || !ReadBinary(in, y))
+	{
+		return false;
+	}
+	point = CPoint(x, y);
+	return true;
 }
 
 std::unique_ptr<IShape> CBinaryShapeLoadingTemplateMethod::ReadShape(std::istream& in)

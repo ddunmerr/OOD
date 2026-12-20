@@ -27,7 +27,7 @@ void CTextShapeSavingStrategy::WriteShape(std::ostream& out, const IShape& shape
 {
 	if (const auto* triangle = dynamic_cast<const CTriangle*>(&shape))
 	{
-		out << "triangle "
+		out << TRIANGLE_STRING << ' '
 			<< triangle->GetVertex1().GetX() << ' '
 			<< triangle->GetVertex1().GetY() << ' '
 			<< triangle->GetVertex2().GetX() << ' '
@@ -40,7 +40,7 @@ void CTextShapeSavingStrategy::WriteShape(std::ostream& out, const IShape& shape
 	}
 	else if (const auto* rect = dynamic_cast<const CRectangle*>(&shape))
 	{
-		out << "rectangle "
+		out << RECTANGLE_STRING << ' '
 			<< rect->GetLeftTop().GetX() << ' '
 			<< rect->GetLeftTop().GetY() << ' '
 			<< rect->GetWidth() << ' '
@@ -51,7 +51,7 @@ void CTextShapeSavingStrategy::WriteShape(std::ostream& out, const IShape& shape
 	}
 	else if (const auto* circle = dynamic_cast<const CCircle*>(&shape))
 	{
-		out << "circle "
+		out << CIRCLE_STRING << ' '
 			<< circle->GetCenter().GetX() << ' '
 			<< circle->GetCenter().GetY() << ' '
 			<< circle->GetRadius() << ' '
@@ -61,7 +61,7 @@ void CTextShapeSavingStrategy::WriteShape(std::ostream& out, const IShape& shape
 	}
 	else if (const auto* composite = dynamic_cast<const CCompositeShape*>(&shape))
 	{
-		out << "composite " << composite->GetChildren().size() << '\n';
+		out << COMPOSITE_STRING << ' ' << composite->GetChildren().size() << '\n';
 		for (const auto& child : composite->GetChildren())
 		{
 			if (child)

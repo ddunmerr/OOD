@@ -5,6 +5,7 @@
 const std::string TRIANGLE_STRING = "TRIANGLE";
 const std::string RECTANGLE_STRING = "RECTANGLE";
 const std::string CIRCLE_STRING = "CIRCLE";
+const std::string COMPOSITE_STRING = "COMPOSITE";
 
 // Префиксы координат
 const std::string PREFIX_P1 = "P1";
@@ -155,3 +156,9 @@ const char EQUAL_CHAR = '=';
 const char COMMA_CHAR = ',';
 const char SEMICOLON_CHAR = ';';
 const char COLON_CHAR = ':';
+
+// TEMPLATE_METHOD
+constexpr uint8_t TYPE_TRIANGLE = 0;
+constexpr uint8_t TYPE_RECTANGLE = 1;
+constexpr uint8_t TYPE_CIRCLE = 2;
+constexpr uint8_t TYPE_COMPOSITE = 3;

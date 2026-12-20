@@ -27,7 +27,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 		return nullptr;
 	}
 
-	if (type == "triangle")
+	if (type == TRIANGLE_STRING)
 	{
 		double x1, y1, x2, y2, x3, y3;
 		uint32_t outlineColor, fillColor;
@@ -45,7 +45,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 		return shape;
 	}
 
-	if (type == "rectangle")
+	if (type == RECTANGLE_STRING)
 	{
 		double x, y, width, height;
 		uint32_t outlineColor, fillColor;
@@ -63,7 +63,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 		return shape;
 	}
 
-	if (type == "circle")
+	if (type == CIRCLE_STRING)
 	{
 		double x, y, radius;
 		uint32_t outlineColor, fillColor;
@@ -81,7 +81,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 		return shape;
 	}
 
-	if (type == "composite")
+	if (type == COMPOSITE_STRING)
 	{
 		size_t childCount;
 		if (!(in >> childCount))
