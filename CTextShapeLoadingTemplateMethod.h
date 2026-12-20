@@ -10,6 +10,4 @@ public:
 
 private:
 	size_t m_shapeCount = 0;
-
-	void WriteShape(std::ostream& out, const IShape& shape);
 };
