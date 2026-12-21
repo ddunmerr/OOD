@@ -135,3 +135,32 @@ void CCompositeShape::Accept(IShapeVisitor& visitor)
 		child->Accept(visitor);
 	}
 }
+
+void CCompositeShape::SaveToText(std::ostream& out) const
+{
+	out << COMPOSITE_STRING << ' ' << m_children.size() << '\n';
+	for (const auto& child : m_children)
+	{
+		if (child)
+		{
+			child->SaveToText(out);
+		}
+	}
+}
+
+void CCompositeShape::SaveToBinary(std::ostream& out) const
+{
+	uint8_t type = TYPE_COMPOSITE;
+	out.write(reinterpret_cast<const char*>(&type), sizeof(type));
+
+	uint64_t childCount = m_children.size();
+	out.write(reinterpret_cast<const char*>(&childCount), sizeof(childCount));
+
+	for (const auto& child : m_children)
+	{
+		if (child)
+		{
+			child->SaveToBinary(out);
+		}
+	}
+}

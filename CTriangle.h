@@ -37,6 +37,9 @@ public:
 
 	void Accept(IShapeVisitor& visitor) override;
 
+	void SaveToText(std::ostream& out) const override;
+	void SaveToBinary(std::ostream& out) const override;
+
 private:
 	double GetSideLength(const CPoint& point1, const CPoint& point2) const;
 

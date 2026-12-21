@@ -35,6 +35,9 @@ public:
 
 	void Accept(IShapeVisitor& visitor) override;
 
+	void SaveToText(std::ostream& out) const override;
+	void SaveToBinary(std::ostream& out) const override;
+
 private:
 	std::vector<std::unique_ptr<IShape>> m_children;
 	uint32_t m_outlineColor;

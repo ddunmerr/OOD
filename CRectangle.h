@@ -38,6 +38,9 @@ public:
 
 	void Accept(IShapeVisitor& visitor) override;
 
+	void SaveToText(std::ostream& out) const override;
+	void SaveToBinary(std::ostream& out) const override;
+
 private:
 	CPoint m_leftTop;
 	double m_width;

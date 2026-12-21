@@ -82,3 +82,33 @@ void CRectangle::Accept(IShapeVisitor& visitor)
 {
 	visitor.Visit(*this);
 }
+
+void CRectangle::SaveToBinary(std::ostream& out) const
+{
+	uint8_t type = TYPE_RECTANGLE;
+	out.write(reinterpret_cast<const char*>(&type), sizeof(type));
+
+	double x = m_leftTop.GetX();
+	double y = m_leftTop.GetY();
+
+	out.write(reinterpret_cast<const char*>(&x), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&y), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&m_width), sizeof(m_width));
+	out.write(reinterpret_cast<const char*>(&m_height), sizeof(m_height));
+
+	out.write(reinterpret_cast<const char*>(&m_outlineColor), sizeof(m_outlineColor));
+	out.write(reinterpret_cast<const char*>(&m_fillColor), sizeof(m_fillColor));
+	out.write(reinterpret_cast<const char*>(&m_outlineThickness), sizeof(m_outlineThickness));
+}
+
+void CRectangle::SaveToText(std::ostream& out) const
+{
+	out << RECTANGLE_STRING << ' '
+		<< m_leftTop.GetX() << ' '
+		<< m_leftTop.GetY() << ' '
+		<< m_width << ' '
+		<< m_height << ' '
+		<< m_outlineColor << ' '
+		<< m_fillColor << ' '
+		<< m_outlineThickness << '\n';
+}

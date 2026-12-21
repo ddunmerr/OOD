@@ -107,3 +107,41 @@ void CTriangle::Accept(IShapeVisitor& visitor)
 {
 	visitor.Visit(*this);
 }
+
+void CTriangle::SaveToText(std::ostream& out) const
+{
+	out << TRIANGLE_STRING << ' '
+		<< m_vertex1.GetX() << ' '
+		<< m_vertex1.GetY() << ' '
+		<< m_vertex2.GetX() << ' '
+		<< m_vertex2.GetY() << ' '
+		<< m_vertex3.GetX() << ' '
+		<< m_vertex3.GetY() << ' '
+		<< m_outlineColor << ' '
+		<< m_fillColor << ' '
+		<< m_outlineThickness << '\n';
+}
+
+void CTriangle::SaveToBinary(std::ostream& out) const
+{
+	uint8_t type = TYPE_TRIANGLE;
+	out.write(reinterpret_cast<const char*>(&type), sizeof(type));
+
+	double x1 = m_vertex1.GetX();
+	double y1 = m_vertex1.GetY();
+	double x2 = m_vertex2.GetX();
+	double y2 = m_vertex2.GetY();
+	double x3 = m_vertex3.GetX();
+	double y3 = m_vertex3.GetY();
+
+	out.write(reinterpret_cast<const char*>(&x1), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&y1), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&x2), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&y2), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&x3), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&y3), sizeof(double));
+
+	out.write(reinterpret_cast<const char*>(&m_outlineColor), sizeof(m_outlineColor));
+	out.write(reinterpret_cast<const char*>(&m_fillColor), sizeof(m_fillColor));
+	out.write(reinterpret_cast<const char*>(&m_outlineThickness), sizeof(m_outlineThickness));
+}

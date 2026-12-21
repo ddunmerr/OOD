@@ -31,4 +31,7 @@ public:
 	virtual std::unique_ptr<IShape> CreateCopy() const = 0;
 
 	virtual void Accept(IShapeVisitor& visitor) = 0;
+
+	virtual void SaveToText(std::ostream& out) const = 0;
+	virtual void SaveToBinary(std::ostream& out) const = 0;
 };

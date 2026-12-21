@@ -74,3 +74,31 @@ void CCircle::Accept(IShapeVisitor& visitor)
 {
 	visitor.Visit(*this);
 }
+
+void CCircle::SaveToBinary(std::ostream& out) const
+{
+	uint8_t type = TYPE_CIRCLE;
+	out.write(reinterpret_cast<const char*>(&type), sizeof(type));
+
+	double x = m_center.GetX();
+	double y = m_center.GetY();
+
+	out.write(reinterpret_cast<const char*>(&x), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&y), sizeof(double));
+	out.write(reinterpret_cast<const char*>(&m_radius), sizeof(m_radius));
+
+	out.write(reinterpret_cast<const char*>(&m_outlineColor), sizeof(m_outlineColor));
+	out.write(reinterpret_cast<const char*>(&m_fillColor), sizeof(m_fillColor));
+	out.write(reinterpret_cast<const char*>(&m_outlineThickness), sizeof(m_outlineThickness));
+}
+
+void CCircle::SaveToText(std::ostream& out) const
+{
+	out << CIRCLE_STRING << ' '
+		<< m_center.GetX() << ' '
+		<< m_center.GetY() << ' '
+		<< m_radius << ' '
+		<< m_outlineColor << ' '
+		<< m_fillColor << ' '
+		<< m_outlineThickness << '\n';
+}
