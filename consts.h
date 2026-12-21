@@ -162,3 +162,6 @@ constexpr uint8_t TYPE_TRIANGLE = 0;
 constexpr uint8_t TYPE_RECTANGLE = 1;
 constexpr uint8_t TYPE_CIRCLE = 2;
 constexpr uint8_t TYPE_COMPOSITE = 3;
+
+const std::string SCENE_TXT = "scene.txt";
+const std::string SCENE_BIN = "scene.bin";

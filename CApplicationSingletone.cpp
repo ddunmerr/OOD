@@ -69,26 +69,26 @@ void CApplicationSingletone::ProcessEvents()
 
 			if (ctrl && kp->code == sf::Keyboard::Key::S)
 			{
-				// Ctrl+S — сохранение в текст
+				// сохранение в текст
 				CShapeSavingContext context;
 				context.SetStrategy(std::make_unique<CTextShapeSavingStrategy>());
-				context.SaveToFile("scene.txt", m_controller->GetShapes());
+				context.SaveToFile(SCENE_TXT, m_controller->GetShapes());
 				continue;
 			}
 
 			if (ctrl && kp->code == sf::Keyboard::Key::B)
 			{
-				// Ctrl+B — сохранение в бинарь
+				// сохранение в бинарь
 				CShapeSavingContext context;
 				context.SetStrategy(std::make_unique<CBinaryShapeSavingStrategy>());
-				context.SaveToFile("scene.bin", m_controller->GetShapes());
+				context.SaveToFile(SCENE_BIN, m_controller->GetShapes());
 				continue;
 			}
 
 			if (ctrl && kp->code == sf::Keyboard::Key::O)
 			{
-				// Ctrl+O — загрузка из текста
-				std::ifstream file("scene.txt");
+				// загрузка из текста
+				std::ifstream file(SCENE_TXT);
 				if (file.is_open())
 				{
 					CShapeSceneBuilder builder;
@@ -107,8 +107,8 @@ void CApplicationSingletone::ProcessEvents()
 
 			if (ctrl && kp->code == sf::Keyboard::Key::L)
 			{
-				// Ctrl+L — загрузка из бинаря
-				std::ifstream file("scene.bin", std::ios::binary);
+				// загрузка из бинаря
+				std::ifstream file(SCENE_BIN, std::ios::binary);
 				if (file.is_open())
 				{
 					CShapeSceneBuilder builder;

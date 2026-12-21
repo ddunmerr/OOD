@@ -1,9 +1,10 @@
 #pragma once
+#include "CPoint.h"
 #include "CShapeLoadingTemplateMethod.h"
 
 class CBinaryShapeLoadingTemplateMethod : public CShapeLoadingTemplateMethod
 {
-public:
+protected:
 	bool ReadHeader(std::istream& in) override;
 	size_t GetShapeCount() const override;
 	std::unique_ptr<IShape> ReadShape(std::istream& in) override;
