@@ -1,11 +1,12 @@
 #include "CCircle.h"
 
 CCircle::CCircle(const CPoint& center, double radius,
-	uint32_t outlineColor, uint32_t fillColor)
+	uint32_t outlineColor, uint32_t fillColor, double outlineThickness)
 	: m_center(center)
 	, m_radius(radius)
 	, m_outlineColor(outlineColor)
 	, m_fillColor(fillColor)
+	, m_outlineThickness(outlineThickness)
 {
 }
 
@@ -65,8 +66,7 @@ void CCircle::SetOutlineThickness(double thickness) { m_outlineThickness = thick
 std::unique_ptr<IShape> CCircle::CreateCopy() const
 {
 	auto copy = std::make_unique<CCircle>(
-		m_center, m_radius, m_outlineColor, m_fillColor);
-	copy->SetOutlineThickness(m_outlineThickness);
+		m_center, m_radius, m_outlineColor, m_fillColor, m_outlineThickness);
 	return copy;
 }
 

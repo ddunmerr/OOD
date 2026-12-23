@@ -40,8 +40,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 
 		auto shape = std::make_unique<CTriangle>(
 			CPoint(x1, y1), CPoint(x2, y2), CPoint(x3, y3),
-			outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+			outlineColor, fillColor, thickness);
 		return shape;
 	}
 
@@ -58,8 +57,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 
 		auto shape = std::make_unique<CRectangle>(
 			CPoint(x, y), width, height,
-			outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+			outlineColor, fillColor, thickness);
 		return shape;
 	}
 
@@ -76,8 +74,7 @@ std::unique_ptr<IShape> CTextShapeLoadingTemplateMethod::ReadShape(std::istream&
 
 		auto shape = std::make_unique<CCircle>(
 			CPoint(x, y), radius,
-			outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+			outlineColor, fillColor, thickness);
 		return shape;
 	}
 

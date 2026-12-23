@@ -12,7 +12,7 @@ class CCircle : public ISolidShape
 {
 public:
 	CCircle(const CPoint& center, double radius,
-		uint32_t outlineColor, uint32_t fillColor);
+		uint32_t outlineColor, uint32_t fillColor, double outlineThickness);
 
 	double GetArea() const override;
 	double GetPerimeter() const override;

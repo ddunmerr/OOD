@@ -1,13 +1,13 @@
 #include "CRectangle.h"
 
 CRectangle::CRectangle(const CPoint& leftTop, double width, double height,
-	uint32_t outlineColor, uint32_t fillColor)
+	uint32_t outlineColor, uint32_t fillColor, double outlineThickness)
 	: m_leftTop(leftTop)
 	, m_width(width)
 	, m_height(height)
 	, m_outlineColor(outlineColor)
 	, m_fillColor(fillColor)
-	, m_outlineThickness(THIN_THICKNESS)
+	, m_outlineThickness(outlineThickness)
 {
 }
 
@@ -73,8 +73,7 @@ void CRectangle::SetOutlineThickness(double thickness) { m_outlineThickness = th
 std::unique_ptr<IShape> CRectangle::CreateCopy() const
 {
 	auto copy = std::make_unique<CRectangle>(
-		m_leftTop, m_width, m_height, m_outlineColor, m_fillColor);
-	copy->SetOutlineThickness(m_outlineThickness);
+		m_leftTop, m_width, m_height, m_outlineColor, m_fillColor, m_outlineThickness);
 	return copy;
 }
 

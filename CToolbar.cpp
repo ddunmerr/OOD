@@ -61,7 +61,7 @@ void CToolbar::BuildButtons()
 																								 CPoint(p.x, p.y),
 																								 CPoint(p.x + TRIANGLE_DEFAULT_SIZE, p.y),
 																								 CPoint(p.x + TRIANGLE_OFFSET_X, p.y + TRIANGLE_DEFAULT_SIZE),
-																								 DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
+																								 DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS); }, m_history));
 		m_isFillMode = false;
 	});
 
@@ -69,14 +69,14 @@ void CToolbar::BuildButtons()
 		SetTool(std::make_unique<CAddShapeState>(RECTANGLE_BUTTON_LABEL, [](sf::Vector2f p) { return std::make_unique<CRectangle>(
 																								  CPoint(p.x, p.y),
 																								  RECTANGLE_DEFAULT_WIDTH, RECTANGLE_DEFAULT_HEIGHT,
-																								  DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
+																								  DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS); }, m_history));
 		m_isFillMode = false;
 	});
 
 	addButton(PAD + 4 * (BTN + PAD), CIRCLE_BUTTON_LABEL, COLOR_ADD, [this]() {
 		SetTool(std::make_unique<CAddShapeState>(CIRCLE_BUTTON_LABEL, [](sf::Vector2f p) { return std::make_unique<CCircle>(
 																							   CPoint(p.x, p.y), CIRCLE_DEFAULT_RADIUS,
-																							   DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR); }, m_history));
+																							   DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS); }, m_history));
 		m_isFillMode = false;
 	});
 

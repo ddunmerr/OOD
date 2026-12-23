@@ -1,13 +1,13 @@
 #include "CTriangle.h"
 
 CTriangle::CTriangle(const CPoint& vertex1, const CPoint& vertex2, const CPoint& vertex3,
-	uint32_t outlineColor, uint32_t fillColor)
+	uint32_t outlineColor, uint32_t fillColor, double outlineThickness)
 	: m_vertex1(vertex1)
 	, m_vertex2(vertex2)
 	, m_vertex3(vertex3)
 	, m_outlineColor(outlineColor)
 	, m_fillColor(fillColor)
-	, m_outlineThickness(THIN_THICKNESS)
+	, m_outlineThickness(outlineThickness)
 {
 }
 
@@ -98,8 +98,7 @@ void CTriangle::SetOutlineThickness(double thickness) { m_outlineThickness = thi
 std::unique_ptr<IShape> CTriangle::CreateCopy() const
 {
 	auto copy = std::make_unique<CTriangle>(
-		m_vertex1, m_vertex2, m_vertex3, m_outlineColor, m_fillColor);
-	copy->SetOutlineThickness(m_outlineThickness);
+		m_vertex1, m_vertex2, m_vertex3, m_outlineColor, m_fillColor, m_outlineThickness);
 	return copy;
 }
 

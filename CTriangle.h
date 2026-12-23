@@ -10,7 +10,7 @@ class CTriangle : public ISolidShape
 {
 public:
 	CTriangle(const CPoint& vertex1, const CPoint& vertex2, const CPoint& vertex3,
-		uint32_t outlineColor, uint32_t fillColor);
+		uint32_t outlineColor, uint32_t fillColor, double outlineThickness);
 
 	double GetArea() const override;
 	double GetPerimeter() const override;

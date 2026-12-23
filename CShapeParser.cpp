@@ -52,7 +52,7 @@ std::unique_ptr<IShape> CShapeParser::ParseCommand(const std::string& line)
 		SkipSeparator(iss);
 		CPoint v3 = ParsePoint(iss, PREFIX_P3);
 
-		return std::make_unique<CTriangle>(v1, v2, v3, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
+		return std::make_unique<CTriangle>(v1, v2, v3, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS);
 	}
 	else if (shapeType == RECTANGLE_STRING)
 	{
@@ -67,7 +67,7 @@ std::unique_ptr<IShape> CShapeParser::ParseCommand(const std::string& line)
 
 		CPoint leftTop(left, top);
 
-		return std::make_unique<CRectangle>(leftTop, width, height, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
+		return std::make_unique<CRectangle>(leftTop, width, height, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS);
 	}
 	else if (shapeType == CIRCLE_STRING)
 	{
@@ -86,7 +86,7 @@ std::unique_ptr<IShape> CShapeParser::ParseCommand(const std::string& line)
 			return nullptr;
 		}
 
-		return std::make_unique<CCircle>(center, radius, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR);
+		return std::make_unique<CCircle>(center, radius, DEFAULT_OUTLINE_COLOR, DEFAULT_FILL_COLOR, THIN_THICKNESS);
 	}
 
 	return nullptr;

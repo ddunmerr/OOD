@@ -10,7 +10,7 @@ class CRectangle : public ISolidShape
 {
 public:
 	CRectangle(const CPoint& leftTop, double width, double height,
-		uint32_t outlineColor, uint32_t fillColor);
+		uint32_t outlineColor, uint32_t fillColor, double outlineThickness);
 
 	double GetArea() const override;
 	double GetPerimeter() const override;

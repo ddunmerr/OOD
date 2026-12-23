@@ -63,8 +63,7 @@ std::unique_ptr<IShape> CBinaryShapeLoadingTemplateMethod::ReadShape(std::istrea
 			return nullptr;
 		}
 
-		auto shape = std::make_unique<CTriangle>(v1, v2, v3, outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+		auto shape = std::make_unique<CTriangle>(v1, v2, v3, outlineColor, fillColor, thickness);
 		return shape;
 	}
 
@@ -81,8 +80,7 @@ std::unique_ptr<IShape> CBinaryShapeLoadingTemplateMethod::ReadShape(std::istrea
 			return nullptr;
 		}
 
-		auto shape = std::make_unique<CRectangle>(leftTop, width, height, outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+		auto shape = std::make_unique<CRectangle>(leftTop, width, height, outlineColor, fillColor, thickness);
 		return shape;
 	}
 
@@ -99,8 +97,7 @@ std::unique_ptr<IShape> CBinaryShapeLoadingTemplateMethod::ReadShape(std::istrea
 			return nullptr;
 		}
 
-		auto shape = std::make_unique<CCircle>(center, radius, outlineColor, fillColor);
-		shape->SetOutlineThickness(thickness);
+		auto shape = std::make_unique<CCircle>(center, radius, outlineColor, fillColor, thickness);
 		return shape;
 	}
 
