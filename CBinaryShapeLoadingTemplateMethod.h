@@ -14,5 +14,6 @@ private:
 
 	template <typename T>
 	bool ReadBinary(std::istream& in, T& value);
+
 	bool ReadPoint(std::istream& in, CPoint& point);
 };
